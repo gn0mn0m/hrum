@@ -63,7 +63,7 @@
 
   /* разбор рецепта */
   D.mode = function (r) { return r.mode === 'romance' ? 'two' : r.mode === 'friends' ? 'crew' : 'self'; };
-  D.MODE = { self: 'Для себя', two: 'Вдвоём', crew: 'Компания' };
+  D.MODE = { self: 'Для себя', two: 'Романтика', crew: 'Друзья' };
   D.serveIdx = function (r) { return (r.slides || []).map(function (s) { return s.type; }).indexOf('serve'); };
   D.steps = function (r) { return (r.slides || []).filter(function (s) { return s.type === 'step'; }); };
   D.total = function (r) { return Z.mins(r.totalTime) || D.steps(r).reduce(function (a, s) { return a + Z.mins(s.dur); }, 0); };

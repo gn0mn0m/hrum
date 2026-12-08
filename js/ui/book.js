@@ -54,8 +54,9 @@
     /* сложность — последним: с пошаговыми инструкциями любой рецепт по силам */
     ['d-veg', 'Без мяса', function (r) { return D.diet(r).veg; }], ['d-vegan', 'Веганское', function (r) { return D.diet(r).vegan; }],
     ['d-gf', 'Без глютена', function (r) { return D.diet(r).gf; }], ['d-lf', 'Без лактозы', function (r) { return D.diet(r).lf; }],
+    ['self', 'Для себя', function (r) { return D.mode(r) === 'self' && !r.drink; }],
     ['two', 'Романтика', function (r) { return D.mode(r) === 'two' && !r.drink; }],
-    ['crew', 'На компанию', function (r) { return D.mode(r) === 'crew'; }],
+    ['crew', 'Друзья', function (r) { return D.mode(r) === 'crew' && !r.drink; }],
     ['long', 'Проект на выходные', function (r) { return D.total(r) >= 120; }]];
   var byTag = function (k, v) { return function (r) { return r[k] === v; }; };
   /* классика: официальный список IBA и золотой канон барменов */
@@ -106,13 +107,13 @@
       '<p class="card-meta">' + (r.drink ? (r.abv ? '≈ ' + r.abv + '% об.' : 'без алкоголя') : meMeta(r) || ((D.kcal(r) || {}).kcal ? D.kcal(r).kcal + ' ккал' : '') + ((D.kcal(r) || {}).p ? ' · Б ' + D.kcal(r).p + ' г' : '')) + '</p>' + '</div></a>';
   }
   /* на экране — только самое нужное: остальное есть в журнале и поиске */
-  var CHIPI = { two: 'heart', fav: 'heart', mine: 'spark', quick: 'bolt', protein: 'dumbbell', light: 'leaf', main: 'pan', soup: 'soup', breakfast: 'egg', salad: 'salad', dessert: 'cake', easy: 'smile', 'd-veg': 'leaf' };
-  var CHIPS = ['all', 'fav', 'mine', 'two', 'quick', 'protein', 'light', 'main', 'soup', 'breakfast', 'salad', 'dessert', 'd-veg'];
+  var CHIPI = { self: 'bolt', crew: 'people', two: 'heart', fav: 'heart', mine: 'spark', quick: 'bolt', protein: 'dumbbell', light: 'leaf', main: 'pan', soup: 'soup', breakfast: 'egg', salad: 'salad', dessert: 'cake', easy: 'smile', 'd-veg': 'leaf' };
+  var MODES = ['self', 'two', 'crew'], CHIPS = ['all', 'self', 'two', 'crew', 'fav', 'mine', 'quick', 'protein', 'light', 'main', 'soup', 'breakfast', 'salad', 'dessert', 'd-veg'];
   function chipsHTML() {
     if (st.tab === 'me') return '';
     var P = pool(), g = D.profile().goal;
     var L = st.tab === 'bar' ? BCATS : CATS.filter(function (m) { return CHIPS.indexOf(m[0]) >= 0 && !(m[0] === 'light' && g === 'bulk') && !(m[0] === 'd-veg' && (D.profile().diet || []).length); });
-    return L.filter(function (m) { return !m[2] || m[0] === st.cat || P.some(m[2]); }).map(function (m) { return '<button type="button" class="chip" data-cat="' + m[0] + '" aria-pressed="' + (st.cat === m[0]) + '">' + (CHIPI[m[0]] ? Z.icon(CHIPI[m[0]], 'ico-s') : '') + m[1] + '</button>'; }).join(''); }
+    return L.filter(function (m) { return !m[2] || m[0] === st.cat || MODES.indexOf(m[0]) >= 0 || P.some(m[2]); }).map(function (m) { return '<button type="button" class="chip" data-cat="' + m[0] + '" aria-pressed="' + (st.cat === m[0]) + '">' + (CHIPI[m[0]] ? Z.icon(CHIPI[m[0]], 'ico-s') : '') + m[1] + '</button>'; }).join(''); }
   function magazine(all) {
     var used = {}, cards = MAGS.map(function (m) { var L = all.filter(m[3]); if (L.length < 3) return ''; var cov = L.map(function (r) { return [D.pref(r), r]; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; }).filter(function (r) { return !used[r.id]; })[0] || L[0]; used[cov.id] = 1;
       return '<button type="button" class="mag" data-cat="' + m[0] + '">' + Z.img.html(cov, '', 'position:absolute;inset:0;height:100%') + '<span class="mag-t"><small>' + Math.min(L.length, m[4] || 999) + ' ' + Z.plural(Math.min(L.length, m[4] || 999), 'рецепт', 'рецепта', 'рецептов') + '</small><b>' + E(m[1]) + '</b><i>' + E(m[2]) + '</i></span></button>'; }).join('');
@@ -135,7 +136,7 @@
   function hiddenNote() { if (st.tab === 'bar') return ''; if (st.every) return '<p class="small muted hid-note">Показываю всё, без учёта твоих ответов · <button type="button" class="lnk" data-every="0">вернуть фильтр</button></p>'; return hidden ? '<p class="small muted hid-note">Скрыл ' + hidden + ' ' + Z.plural(hidden, 'рецепт', 'рецепта', 'рецептов') + ' по твоим ответам (цель, не любишь, питание, посуда) · <button type="button" class="lnk" data-every="1">показать</button></p>' : ''; }
   function listHTML0(items) {
     if (st.tab === 'me' && !st.q) return forYou(items);
-    if (!items.length) return st.tab === 'mine' && !st.q ? '<div class="empty"><p class="empty-ico">' + Z.icon('pan') + '</p><p class="d3">Тут будут рецепты под тебя</p><p>Жми «Новый рецепт» — шеф уточнит пару моментов и напишет блюдо специально для тебя.</p></div>' : '<div class="empty"><p class="d3">Ничего не нашёл</p><p>Попробуй другое слово или попроси нейросеть придумать рецепт.</p></div>';
+    if (!items.length) return st.tab === 'mine' && !st.q ? '<div class="empty"><p class="empty-ico">' + Z.icon('pan') + '</p><p class="d3">Тут будут рецепты под тебя</p><p>Жми «Новый рецепт» — шеф уточнит пару моментов и напишет блюдо специально для тебя.</p></div>' : ({ self: '<div class="empty"><p class="d3">Для себя — скоро</p><p>1–2 порции, быстро, минимум посуды, без заморочек. Рецепты сюда ещё не написаны.</p></div>', two: '<div class="empty"><p class="d3">Романтика — скоро</p><p>Мягкий процесс вдвоём, эффектно и вкусно.</p></div>', crew: '<div class="empty"><p class="d3">Друзья — скоро</p><p>5+ человек, сложные блюда, можно с заготовками накануне. Рецепты сюда ещё не написаны.</p></div>' }[st.cat] || '<div class="empty"><p class="d3">Ничего не нашёл</p><p>Попробуй другое слово.</p></div>');
     var planned = items.filter(function (r) { return D.nextCook(r.id); }).sort(function (a, b) { return D.nextCook(a.id) < D.nextCook(b.id) ? -1 : 1; });
     var rest = D.rank(items.filter(function (r) { return !D.nextCook(r.id); }));
     if (st.tab === 'bar') {

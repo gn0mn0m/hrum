@@ -198,12 +198,12 @@
     var text = title + '\n' + lines.join('\n').replace(/^\n+/, '\n');
     if (how === 'tg') {
       /* сначала приложение Telegram (tg://), если его нет — веб-версия через 1,5 с. Текст ещё и в буфер, чтобы вставить руками */
-      var url = location.origin + location.pathname + (hash || '');
       copy(text).catch(function () {});
       var left = false, onHide = function () { left = true; };
       document.addEventListener('visibilitychange', onHide, { once: true }); window.addEventListener('blur', onHide, { once: true });
-      location.href = 'tg://msg_url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
-      setTimeout(function () { if (!left && !document.hidden) { var w = window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank'); if (!w) Z.toast('Список скопирован — вставь в Telegram'); } }, 1500);
+      /* в Telegram уходит только текст списка, без ссылки на сайт */
+      location.href = 'tg://msg_url?url=' + encodeURIComponent(text);
+      setTimeout(function () { if (!left && !document.hidden) { var w = window.open('https://t.me/share/url?url=' + encodeURIComponent(text), '_blank'); if (!w) Z.toast('Список скопирован — вставь в Telegram'); } }, 1500);
       return;
     }
     copy(text).then(function () { Z.toast('Скопировал список'); }, function () { Z.toast('Не вышло скопировать'); });
