@@ -1,9 +1,10 @@
 /* Service worker «Хрум»: офлайн и обновления. Версия кэша = хэш файлов сборки. */
-var CACHE = 'kuking-4bf3e92c62';
+var CACHE = 'kuking-de6680ec56';
 var ASSETS = [
 "./",
 "css/app.css",
 "css/fonts.css",
+"fonts/LICENSE.txt",
 "fonts/dela-gothic-one-cyrillic-400-normal.woff2",
 "fonts/dela-gothic-one-latin-400-normal.woff2",
 "fonts/golos-text-cyrillic-wght-normal.woff2",

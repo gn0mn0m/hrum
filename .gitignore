@@ -11,4 +11,3 @@ backup/
 # служебное
 .DS_Store
 tools/libgen/out-*/
-fonts/
