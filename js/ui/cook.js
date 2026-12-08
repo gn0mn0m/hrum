@@ -16,6 +16,34 @@
     out.push({ type: 'final' });
     return out;
   }
+  /* маленькие иконки посуды: по ключевому слову в названии */
+  var TI = {
+    pot: '<path d="M4 9h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M2 9h20M9 6h6"/>',
+    pan: '<circle cx="10" cy="13" r="7"/><path d="M16.5 10.5L22 6"/>',
+    blender: '<path d="M7 3h10l-2 11H9z"/><path d="M8 14h8v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/>',
+    oven: '<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="10" width="10" height="7" rx="1"/><path d="M7 6.5h.01M11 6.5h.01"/>',
+    knife: '<path d="M3 21L15 9l3 3-3 3"/><path d="M15 9l5-5"/>',
+    plate: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+    bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-1 1-2 2-2M13 6c0-1 1-2 2-2"/>',
+    rack: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v12M12 6v12M16 6v12M3 12h18"/>',
+    masher: '<path d="M12 3v10"/><path d="M6 13h12v3H6zM7 16v4M12 16v4M17 16v4"/>',
+    spoon: '<ellipse cx="7" cy="7" rx="4" ry="3" transform="rotate(45 7 7)"/><path d="M9.5 9.5L21 21"/>'
+  };
+  function toolIco(n) {
+    n = String(n || '').toLowerCase();
+    var k = /блендер/.test(n) ? 'blender' : /духовк/.test(n) ? 'oven' : /сковород/.test(n) ? 'pan' : /кастрюл|сотейник|ковш/.test(n) ? 'pot' : /доск|нож/.test(n) ? 'knife' :
+      /тарелк/.test(n) ? 'plate' : /миск/.test(n) ? 'bowl' : /решётк|решетк|полотен/.test(n) ? 'rack' : /толкушк|сито/.test(n) ? 'masher' : /ложк|кисточк|лопатк/.test(n) ? 'spoon' : 'pot';
+    return '<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true">' + TI[k] + '</svg>';
+  }
+  function shopLines() {
+    var r = C.r, out = [];
+    (r.groups || ['Продукты']).forEach(function (gn, gi) {
+      var items = (r.ingredients || []).filter(function (x) { return (x.g || 0) === gi; }); if (!items.length) return;
+      out.push(''); out.push(gn + ':');
+      items.forEach(function (x) { var qq = x.amount == null ? (x.unitText || '') : Z.fmtNum(D.scale(x, x.amount, C.g, r.baseGuests)) + ' ' + x.unit; out.push('— ' + x.name + (qq ? ' — ' + qq : '')); });
+    });
+    return out;
+  }
   function duo(r) { return D.steps(r).some(function (s) { return s.lanes; }); }
 
   function q(t) { return D.rich(C.r, t, C.g); }
@@ -45,7 +73,7 @@
     } else if (s.type === 'roles') {
       h += '<h2 class="d2">Кто что делает</h2><p class="small" style="color:var(--cook-muted);margin-top:6px">Решите, кто шеф, а кто су-шеф. Дальше каждый смотрит свою колонку.</p>' + Z.duo.roles(r);
     } else if (s.type === 'shop') {
-      h += '<h2 class="d2">Продукты</h2><p class="small" style="color:var(--cook-muted);margin-top:6px">Отметь, что уже на столе. ' + C.g + ' ' + Z.plural(C.g, 'порция', 'порции', 'порций') + '.</p>';
+      h += '<h2 class="d2">Продукты</h2><p class="small" style="color:var(--cook-muted);margin-top:6px">Отметь, что уже на столе. ' + C.g + ' ' + Z.plural(C.g, 'порция', 'порции', 'порций') + '.</p>' + Z.shareBtns('cook');
       (r.groups || ['Продукты']).forEach(function (gn, gi) {
         var items = (r.ingredients || []).filter(function (x) { return (x.g || 0) === gi; }); if (!items.length) return;
         h += '<p class="grp" style="color:var(--cook-muted)">' + E(gn) + '</p><ul class="list">' + items.map(function (x) {
@@ -58,20 +86,20 @@
       (r.tools || []).forEach(function (z) {
         h += '<p class="grp" style="color:var(--cook-muted)">' + E(z.zone) + '</p><div class="tools" style="margin-top:8px">' + (z.items || []).map(function (t) {
           var on = !!C.st.tools[t.id];
-          return '<button type="button" class="tool" data-tool="' + E(t.id) + '" aria-pressed="' + on + '" style="background:' + (on ? 'var(--act)' : 'var(--cook-soft)') + ';border-color:' + (on ? 'var(--act)' : 'var(--cook-line)') + ';color:' + (on ? 'var(--act-ink)' : 'var(--cook-ink)') + '"><b style="color:inherit">' + E(t.name) + '</b><small style="color:inherit;opacity:.8">' + E(t.use || '') + '</small></button>';
+          return '<button type="button" class="tool" data-tool="' + E(t.id) + '" aria-pressed="' + on + '" style="background:' + (on ? 'var(--act)' : 'var(--cook-soft)') + ';border-color:' + (on ? 'var(--act)' : 'var(--cook-line)') + ';color:' + (on ? 'var(--act-ink)' : 'var(--cook-ink)') + '">' + toolIco(t.name) + '<b style="color:inherit">' + E(t.name) + '</b><small style="color:inherit;opacity:.8">' + E(t.use || '') + '</small></button>';
         }).join('') + '</div>';
       });
     } else if (s.type === 'step') {
       h += '<p class="small" style="color:var(--cook-muted)">' + E([s.time, s.dur].filter(Boolean).join(', ')) + '</p><h2 class="d2" style="margin-top:4px">' + E(s.title) + '</h2>';
       if (s.sync) h += '<div class="sync"><b>Порядок для двоих</b><p>' + q(s.sync) + '</p></div>';
-      if (s.shots && Z.duo) h += Z.duo.shots(s.shots);
       if (s.lanes) {
         h += '<div class="seg" role="tablist" aria-label="Чей план">' + [['both', 'Оба'], ['chef', 'Шеф'], ['sous', 'Су‑шеф']].map(function (x) { return '<button type="button" role="tab" data-who="' + x[0] + '" aria-selected="' + (C.who === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
         if (s.both && s.both.length) h += acts(s.both, 'b');
-        if (C.who !== 'sous') h += '<section class="lane"><h3>Шеф</h3>' + acts(s.lanes.chef, 'c') + '</section>';
-        if (C.who !== 'chef') h += '<section class="lane sous"><h3>Су‑шеф</h3>' + acts(s.lanes.sous, 's') + '</section>';
-        if (C.who !== 'both') h += '<p class="small" style="color:var(--cook-muted);margin-top:10px">У напарника сейчас: ' + E(((C.who === 'chef' ? s.lanes.sous : s.lanes.chef) || []).map(function (a) { return Z.plain(a.t).split(/[.:]/)[0]; }).join('; ')) + '.</p>';
+        /* широкий экран: обе колонки рядом всегда; телефон: вкладки «Оба / Шеф / Су‑шеф» */
+        h += '<div class="lanes w-' + C.who + '"><section class="lane l-chef"><h3>Шеф</h3>' + acts(s.lanes.chef, 'c') + '</section><section class="lane sous l-sous"><h3>Су‑шеф</h3>' + acts(s.lanes.sous, 's') + '</section></div>';
+        if (C.who !== 'both') h += '<p class="small mate" style="color:var(--cook-muted);margin-top:10px">У напарника сейчас: ' + E(((C.who === 'chef' ? s.lanes.sous : s.lanes.chef) || []).map(function (a) { return Z.plain(a.t).split(/[.:]/)[0]; }).join('; ')) + '.</p>';
       } else h += acts(s.both || s.items || [], 'b');
+      if (s.shots && Z.duo) h += Z.duo.shots(s.shots);
       if (Z.guides) { var gl = Z.guides.find([].concat(s.both || [], (s.lanes && s.lanes.chef) || [], (s.lanes && s.lanes.sous) || []).map(function (a) { return a.t; }).join(' ') + ' ' + s.title); if (gl.length) h += '<div class="guide-links">' + gl.slice(0, 3).map(function (g) { return '<button type="button" class="guide-link" data-guide="' + g.id + '">' + E(g.t) + '</button>'; }).join('') + '</div>'; }
       h += timersOf(s).map(timerHTML).join('');
       if (s.joke) h += '<p class="joke">' + E(s.joke) + '</p>';
@@ -89,10 +117,18 @@
   }
 
   /* ---------- каркас ---------- */
+  /* на весь экран: Chrome, Safari на маке, Android; на iPhone API нет — кнопку не показываем */
+  function FS() { var d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen); }
+  function fsOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function fsToggle() {
+    var d = document.documentElement;
+    if (fsOn()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    var p = (d.requestFullscreen || d.webkitRequestFullscreen).call(d); if (p && p.catch) p.catch(function () {});
+  }
   function shell() {
     var el = document.createElement('div'); el.className = 'cook'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Готовка: ' + C.r.title);
     el.innerHTML = '<div class="cook-in"><div class="prog" role="tablist" aria-label="Шаги"></div>' +
-      '<div class="cook-top"><span id="ckPos"></span><button type="button" class="icon-btn" data-close aria-label="Закрыть готовку">' + Z.icon('x') + '</button></div>' +
+      '<div class="cook-top"><span id="ckPos"></span>' + (FS() ? '<button type="button" class="icon-btn" data-fs aria-label="На весь экран"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>' : '') + '<button type="button" class="icon-btn" data-close aria-label="Закрыть готовку">' + Z.icon('x') + '</button></div>' +
       '<div class="tdock" id="tdock"></div><div class="slides" id="slides"></div>' +
       '<div class="cook-nav"><button type="button" class="prev" data-prev aria-label="Назад">' + Z.icon('back') + '</button><button type="button" class="next" data-next></button></div></div>';
     return el;
@@ -201,7 +237,7 @@
     try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { wake = w; }).catch(function () {}); } catch (e) {}
   }
   function close(fromPop) {
-    if (!C) return; var el = C.el; C = null;
+    if (!C) return; var el = C.el; C = null; if (fsOn()) fsToggle();
     el.style.transition = 'opacity .2s'; el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 200);
     document.body.style.overflow = '';
     try { if (wake) wake.release(); } catch (e) {} wake = null;
@@ -216,6 +252,8 @@
     el.onclick = function (e) {
       var b;
       if (e.target.closest('[data-close]')) return close();
+      if (e.target.closest('[data-fs]')) { fsToggle(); return; }
+      if ((b = e.target.closest('[data-share]'))) { Z.shareList(b.getAttribute('data-share'), C.r.title + ' · ' + C.g + ' ' + Z.plural(C.g, 'порция', 'порции', 'порций'), shopLines(), '#/r/' + encodeURIComponent(C.r.id)); return; }
       if (e.target.closest('[data-next]')) { Z.haptic(6); if (C.idx >= C.sl.length - 1) return finish(); return show(C.idx + 1, 1); }
       if (e.target.closest('[data-prev]')) { Z.haptic(6); return show(C.idx - 1, -1); }
       if ((b = e.target.closest('[data-go]'))) { var i = +b.getAttribute('data-go'); if (i !== C.idx) show(i, i > C.idx ? 1 : -1); return; }
@@ -248,7 +286,7 @@
     Z.ls.del('kuking:cook5:' + r.id);
     Object.keys(TM).forEach(function (id) { if (TM[id].rid === r.id && !TM[id].run) delete TM[id]; }); saveTM();
     close();
-    Z.toast('Приготовлено. Кладовка списана.');
+    Z.toast('Приготовлено. Красавцы.');
   }
 
   /* ---------- фейерверк: каждый раз на финале, 4,5 секунды, крупные залпы ---------- */

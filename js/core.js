@@ -180,3 +180,27 @@
   if (window.matchMedia) try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (Z.theme.get().theme === 'auto') Z.theme.apply(true); }); } catch (e) {}
   Z.theme.apply(false);
 })();
+
+/* «Скопировать» и «В Telegram» для списков продуктов */
+(function () {
+  'use strict';
+  var Z = window.Z;
+  var TG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l8-6"/></svg>';
+  var CP = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
+  Z.shareBtns = function (where) {
+    return '<div class="share-row ' + (where === 'cook' ? 'share-cook' : '') + '"><button type="button" class="btn btn-soft btn-s" data-share="copy">' + CP + 'Скопировать</button><button type="button" class="btn btn-soft btn-s" data-share="tg">' + TG + 'В Telegram</button></div>';
+  };
+  function copy(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } a.remove(); });
+  }
+  Z.shareList = function (how, title, lines, hash) {
+    var text = title + '\n' + lines.join('\n').replace(/^\n+/, '\n');
+    if (how === 'tg') {
+      var url = location.origin + location.pathname + (hash || '');
+      window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener');
+      return;
+    }
+    copy(text).then(function () { Z.toast('Скопировал список'); }, function () { Z.toast('Не вышло скопировать'); });
+  };
+})();

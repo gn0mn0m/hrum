@@ -799,3 +799,30 @@ body { background: var(--bg); }
 .cook .duo-plate h3 { color: var(--cook-ink); }
 .shot-art svg, .ph-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ph-art::before { display: none; }
+
+/* «Дома»: кладовка-облако */
+.pan-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pan-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 14px; border-radius: var(--r-pill); border: 1.5px solid var(--act); background: var(--act-soft); color: var(--ink); font: 600 15px var(--f-text); }
+.pan-chip .ico-s { width: 14px; height: 14px; opacity: .55; }
+.pan-q { border-color: var(--line-2); background: transparent; color: var(--muted); font-weight: 500; padding: 0 14px 0 10px; }
+
+/* готовка: ровный однотонный фон, без полупрозрачных слоёв (на маке давали полосы) */
+.cook { --cook-soft: #261A12; --cook-line: #5A4536; background: var(--cook-bg); }
+.slide { will-change: auto; }
+.lanes { display: grid; gap: 12px; margin-top: 12px; }
+.lanes .lane { margin-top: 0; }
+.lanes.w-chef .l-sous, .lanes.w-sous .l-chef { display: none; }
+.tool { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; align-items: start; text-align: left; }
+.tool .tool-ico { width: 24px; height: 24px; grid-row: span 2; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+@media (min-width: 760px) {
+  .cook-in { max-width: 1040px; }
+  .lanes, .lanes.w-chef, .lanes.w-sous { grid-template-columns: 1fr 1fr; }
+  .lanes.w-chef .l-sous, .lanes.w-sous .l-chef { display: block; }
+  .cook .seg, .cook .mate { display: none; }
+  .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.share-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.share-row .btn { display: inline-flex; align-items: center; gap: 6px; }
+.share-row .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.share-cook .btn { background: var(--cook-soft); color: var(--cook-ink); border-color: var(--cook-line); }
+.slide .d2 { font-size: clamp(26px, 7.4vw, 44px); line-height: 1.05; }

@@ -3,7 +3,7 @@
   'use strict';
   var Z = window.Z, D = Z.data;
   var view = document.getElementById('view'), tabs = document.getElementById('tabs');
-  var TABS = ['today', 'book', 'plan']; /* «Друзья» убраны из меню (решение по совету директоров: фокус на КБЖУ под цель) */
+  var TABS = ['today', 'book', 'plan', 'pantry']; /* «Друзья» убраны из меню (решение по совету директоров: фокус на КБЖУ под цель) */
   var cur = null;
 
   /* маршрут: #/today, #/book, #/plan, #/friends, #/r/<id> */

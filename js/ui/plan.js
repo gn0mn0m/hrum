@@ -6,14 +6,15 @@
   var CHK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   function render(arg) {
-    if (arg === 'shop' || arg === 'pantry' || arg === 'week') tab = arg;
+    if (arg === 'pantry') { Z.go('pantry', true); return ''; }
+    if (arg === 'shop' || arg === 'week') tab = arg;
     else if (arg && /^\d{4}-\d\d-\d\d$/.test(arg)) { tab = 'week'; sel = arg; }
     if (!sel || sel < Z.today()) sel = Z.today();
     var left = D.shopList().filter(function (x) { return !x.got && !x.home; }).length;
     var h = '<header class="top"><h1 class="d1">План</h1><div class="row" style="gap:8px"><button type="button" class="btn btn-line btn-s" data-week>Собрать неделю</button>' + Z.settings.btn() + '</div></header>';
-    h += '<div class="utabs" role="tablist" style="margin-top:14px">' + [['week', 'Неделя'], ['shop', 'Купить' + (left ? ', ' + left : '')], ['pantry', 'Кладовка']].map(function (t) {
+    h += '<div class="utabs" role="tablist" style="margin-top:14px">' + [['week', 'Неделя'], ['shop', 'Купить' + (left ? ', ' + left : '')]].map(function (t) {
       return '<button type="button" role="tab" data-tab2="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
-    h += tab === 'week' ? week() : tab === 'shop' ? shopHTML() : pantryHTML();
+    h += tab === 'shop' ? shopHTML() : week();
     return h;
   }
 
@@ -55,13 +56,13 @@
     var items = D.shopList(), src = D.shopSources(), h = '';
     if (!src.length && !items.length) return '<div class="empty"><p class="d3">Покупать нечего</p><p>Добавь блюда в план — список соберётся сам, с учётом кладовки.</p><a class="btn btn-act" href="#/book" style="margin-top:16px">Открыть книгу</a></div>';
     h += '<div class="chips" style="margin-top:14px" aria-label="Для каких блюд">' + src.map(function (s, i) { var r = D.byId(s.id); return '<span class="chip" style="display:inline-flex;align-items:center;gap:6px;padding-right:4px">' + E(r.title) + (s.day ? ' <span class="muted">' + Z.DOW[Z.dParse(s.day).getDay()] + '</span>' : '') + '<button type="button" class="icon-btn" style="width:32px;height:32px;border:0;background:transparent" data-unsrc="' + i + '" aria-label="Не покупать для ' + E(r.title) + '">' + Z.icon('x') + '</button></span>'; }).join('') + '</div>';
-    h += '<form id="xf" class="row" style="margin-top:12px"><label class="sr" for="xi">Добавить своё</label><input id="xi" class="inp" placeholder="Своё: хлеб, кофе…" autocomplete="off"><button class="icon-btn" aria-label="Добавить">' + Z.icon('plus') + '</button></form>';
+    h += Z.shareBtns('plan') + '<form id="xf" class="row" style="margin-top:12px"><label class="sr" for="xi">Добавить своё</label><input id="xi" class="inp" placeholder="Своё: хлеб, кофе…" autocomplete="off"><button class="icon-btn" aria-label="Добавить">' + Z.icon('plus') + '</button></form>';
     var buy = items.filter(function (x) { return !x.home && !x.got; }), got = items.filter(function (x) { return x.got; }), home = items.filter(function (x) { return x.home && !x.got; });
     var by = {}; buy.forEach(function (x) { (by[x.dept] = by[x.dept] || []).push(x); });
     D.DORDER.forEach(function (dp) { if (!by[dp]) return; h += '<p class="grp">' + E(D.DNAME[dp]) + '</p><ul class="list">' + by[dp].map(row).join('') + '</ul>'; });
     if (!buy.length) h += '<p class="lead" style="margin-top:16px">Всё куплено.</p>';
     if (home.length) h += '<details data-dk="home"' + (openD.home ? ' open' : '') + ' style="margin-top:18px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer">Есть дома: ' + home.length + '</summary><p class="small muted">Взято из кладовки. Если чего-то нет — отметь, и я добавлю в покупки.</p><ul class="list">' + home.map(function (x) { return '<li class="li" style="align-items:center"><span class="grow">' + E(x.name) + ' <span class="small muted">' + E(x.qty) + '</span><span class="chk-sub">' + E(x.homeNote) + '</span></span><button type="button" class="btn btn-soft btn-s" data-nohome="' + E(x.name) + '">Нет дома</button></li>'; }).join('') + '</ul></details>';
-    h += '<button type="button" class="btn btn-soft btn-wide" data-padd style="margin-top:16px">' + Z.icon('plus') + 'Добавить в кладовку то, что уже есть дома</button>';
+    h += '<button type="button" class="btn btn-soft btn-wide" data-padd style="margin-top:16px">' + Z.icon('plus') + 'Отметить, что уже есть дома</button>';
     if (got.length) h += '<details data-dk="got"' + (openD.got ? ' open' : '') + ' style="margin-top:8px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer">Куплено: ' + got.length + '</summary><p class="small muted">Всё купленное автоматически лежит в кладовке — там видно количество и срок.</p><ul class="list">' + got.map(row).join('') + '</ul><button type="button" class="btn btn-ghost btn-s" data-clear>Очистить отметки</button></details>';
     return h;
   }
@@ -229,9 +230,14 @@
       if ((b = e.target.closest('[data-unsrc]'))) { var s = D.shopSources()[+b.getAttribute('data-unsrc')]; if (s) { D.shopRemoveSource(s); Z.toast('Не покупаю для «' + D.byId(s.id).title + '»'); } return; }
       if ((b = e.target.closest('[data-nohome]'))) { var nm = b.getAttribute('data-nohome'), p = D.pFind(nm); if (p) { var i = D.pantry().indexOf(p); var x = D.pDel(i); Z.toast('«' + x.name + '» — в покупки', 'Отменить', function () { D.pUndo(i, x); }); } return; }
       if (e.target.closest('[data-clear]')) { D.shopClearGot(); return; }
+      if ((b = e.target.closest('[data-share]'))) {
+        var L = [], by = {}; D.shopList().filter(function (x) { return !x.home && !x.got; }).forEach(function (x) { (by[x.dept] = by[x.dept] || []).push(x); });
+        D.DORDER.forEach(function (dp) { if (!by[dp]) return; L.push(''); L.push(D.DNAME[dp] + ':'); by[dp].forEach(function (x) { L.push('— ' + x.name + (x.qty ? ' — ' + x.qty : '')); }); });
+        Z.shareList(b.getAttribute('data-share'), 'Купить', L, '#/plan/shop'); return;
+      }
       if ((b = e.target.closest('[data-pq]'))) { var qn = b.getAttribute('data-pq'); D.pPut({ name: qn, amount: null, unit: '', exp: null, noexp: !D.shelf(qn) }); Z.haptic(6); Z.toast('«' + qn + '» в кладовке'); return; }
       if ((b = e.target.closest('[data-pout]'))) { var pi = +b.getAttribute('data-pout'), gone = D.pDel(pi); Z.haptic(8); Z.toast('«' + gone.name + '» закончилось', 'Вернуть', function () { D.pUndo(pi, gone); }); return; }
-      if (e.target.closest('[data-padd]')) { pSheet(null); return; }
+      if (e.target.closest('[data-padd]')) { Z.go('pantry'); return; }
       if ((b = e.target.closest('[data-pi]'))) { pSheet(+b.getAttribute('data-pi')); }
     };
     el.onsubmit = function (e) { if (e.target.id !== 'xf') return; e.preventDefault(); var i = el.querySelector('#xi'); if (i.value.trim()) { var v = i.value.trim(); i.value = ''; D.shopAddExtra(v); Z.haptic(6); setTimeout(function () { var ni = document.getElementById('xi'); if (ni) ni.focus(); }, 120); } };

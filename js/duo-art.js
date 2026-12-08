@@ -23,6 +23,21 @@
   function aubRaw(x, y, r) { return sh(x, y, r) + circ(x, y, r, C.aub) + circ(x, y, r - 3.5, C.flesh) + dots(x, y, r * .55, '#D8C08C', 9); }
   function aubGold(x, y, r, glaze) { return sh(x, y, r) + circ(x, y, r, C.gold2) + circ(x, y, r - 3, C.gold) + dots(x, y, r - 5, '#FFD27A', 14) + dots(x + 1, y + 1, r - 6, C.gold2, 8) +
     (glaze ? circ(x, y, r - 4, '#A9561A', ' opacity=".55"') + '<path d="M' + f(x - r * .5) + ' ' + f(y - r * .2) + 'A' + f(r * .6) + ' ' + f(r * .6) + ' 0 0 1 ' + f(x + r * .1) + ' ' + f(y - r * .6) + '" stroke="#FFE3A6" stroke-width="3" stroke-linecap="round" fill="none"/>' : ''); }
+  /* кубик баклажана: raw — мякоть с полоской кожи, gold — жареный, glaze — в мисо-мёде */
+  function cube(x, y, z, rot, kind) {
+    var h = '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + rot + ')">', r = z * .22;
+    h += '<rect x="' + f(-z / 2 + 3) + '" y="' + f(-z / 2 + 4) + '" width="' + z + '" height="' + z + '" rx="' + f(r) + '" fill="' + C.shade + '"/>';
+    if (kind === 'raw') h += '<rect x="' + f(-z / 2) + '" y="' + f(-z / 2) + '" width="' + z + '" height="' + z + '" rx="' + f(r) + '" fill="' + C.flesh + '"/><path d="M' + f(-z / 2 + r) + ' ' + f(-z / 2) + 'H' + f(z / 2 - r) + 'Q' + f(z / 2) + ' ' + f(-z / 2) + ' ' + f(z / 2) + ' ' + f(-z / 2 + r) + 'V' + f(-z / 2 + z * .28) + 'H' + f(-z / 2) + 'V' + f(-z / 2 + r) + 'Q' + f(-z / 2) + ' ' + f(-z / 2) + ' ' + f(-z / 2 + r) + ' ' + f(-z / 2) + 'Z" fill="' + C.aub + '"/>' + circ(-z * .12, z * .12, z * .05, '#D8C08C') + circ(z * .16, z * .2, z * .05, '#D8C08C');
+    else if (kind === 'dust') h += '<rect x="' + f(-z / 2) + '" y="' + f(-z / 2) + '" width="' + z + '" height="' + z + '" rx="' + f(r) + '" fill="#F4F1EA"/><rect x="' + f(-z / 2) + '" y="' + f(-z / 2) + '" width="' + z + '" height="' + f(z * .26) + '" rx="' + f(r) + '" fill="#9C86A6"/>';
+    else {
+      var g = kind === 'glaze';
+      h += '<rect x="' + f(-z / 2) + '" y="' + f(-z / 2) + '" width="' + z + '" height="' + z + '" rx="' + f(r) + '" fill="' + (g ? '#B5651D' : C.gold2) + '"/><rect x="' + f(-z / 2 + 2) + '" y="' + f(-z / 2 + 2) + '" width="' + f(z - 4) + '" height="' + f(z - 5) + '" rx="' + f(r * .8) + '" fill="' + (g ? '#D9822B' : C.gold) + '"/>' +
+        (g ? '<path d="M' + f(-z * .28) + ' ' + f(-z * .22) + 'Q' + f(-z * .05) + ' ' + f(-z * .34) + ' ' + f(z * .22) + ' ' + f(-z * .24) + '" stroke="#FFE3A6" stroke-width="' + f(z * .09) + '" stroke-linecap="round" fill="none"/>' : circ(-z * .18, -z * .1, z * .06, '#FFD27A') + circ(z * .15, z * .12, z * .06, '#FFD27A') + circ(z * .05, -z * .22, z * .05, '#C27A22'));
+    }
+    return h + '</g>';
+  }
+  var CUBES = [[-34, -26, 8], [-4, -32, -6], [28, -24, 12], [-40, 6, -10], [-10, 0, 4], [22, 6, -8], [46, -2, 16], [-28, 34, 6], [4, 32, -12], [34, 34, 2], [-56, -8, 20], [58, 26, -4]];
+  function cubes(x, y, z, kind, k, n) { var h = ''; CUBES.slice(0, n || CUBES.length).forEach(function (c) { h += cube(x + c[0] * k, y + c[1] * k, z, c[2], kind); }); return h; }
   function thigh(x, y, s, rot, sliced) {
     var p = 'M-34-6C-36-24-14-34 6-30 26-28 40-16 38 2 36 20 18 30-4 28-24 26-33 12-34-6Z';
     var body = '<path d="' + p + '" fill="' + C.shade + '" transform="translate(5 7)"/><path d="' + p + '" fill="#B9661E"/><path d="M-30-8C-30-22-12-30 6-27 22-25 34-14 33 0 31 14 16 24-4 23-20 22-29 10-30-8Z" fill="#D9892C"/>' +
@@ -42,11 +57,11 @@
 
   function salad() {
       var h = plate(200, 130, 118);
-      [[-150, 1], [-115, 0], [-80, 1], [-45, 0], [-10, 1]].forEach(function (a, i) { var t = (a[0] - 20) * Math.PI / 180; h += aubGold(200 + Math.cos(t) * 64, 136 + Math.sin(t) * 64, 22, a[1]); });
-      h += rocket(150, 168, .9, -20) + rocket(222, 182, .8, -160) + rocket(250, 150, .8, 20);
-      h += sh(202, 142, 34) + '<path d="M168 142C168 118 190 106 206 108 226 110 238 126 236 144 234 164 214 176 198 175 180 174 168 160 168 142Z" fill="#FFFFFF"/>' + '<path d="M186 140C190 128 206 124 216 132 222 140 216 152 204 154 192 155 184 148 186 140Z" fill="#FFF3D2"/>' + '<path d="M196 138C200 134 208 134 210 140" stroke="#F4E2B4" stroke-width="3" fill="none" stroke-linecap="round"/>';
-      h += tomato(160, 196, 10, 1) + tomato(245, 120, 9, 1) + tomato(262, 188, 10) + tomato(186, 102, 8);
-      h += leaf(232, 158, 16, 6, -30, '#7AC04A') + leaf(214, 116, 14, 5, 160, '#7AC04A') + sesame(200, 140, 14, 18);
+      h += rocket(150, 120, 1, -10) + rocket(206, 92, .95, 60) + rocket(252, 138, 1, 170) + rocket(190, 182, .95, -130) + rocket(160, 160, .85, 200) + rocket(236, 104, .8, 10);
+      h += cubes(202, 130, 22, 'glaze', 1.05);
+      h += sh(204, 130, 26) + '<path d="M178 132C178 112 194 103 207 104 224 106 232 118 231 133 230 149 215 158 202 157 188 156 178 146 178 132Z" fill="#FFFFFF"/>' + '<path d="M192 130C195 121 207 118 215 124 220 131 215 140 205 141 196 142 190 137 192 130Z" fill="#FFF3D2"/>';
+      h += tomato(132, 150, 10, 1) + tomato(270, 116, 10, 1) + tomato(248, 184, 10, 1) + tomato(158, 92, 9, 1) + tomato(276, 162, 8);
+      h += leaf(222, 116, 14, 5, -30, '#7AC04A') + leaf(184, 150, 13, 5, 150, '#7AC04A') + leaf(214, 146, 11, 4, 60, '#7AC04A') + sesame(204, 130, 18, 13);
       return h;
   }
   function chicken() {
@@ -57,34 +72,20 @@
   }
 
   var A = {
-    /* 1. соль: полотенце в полоску, кружки баклажана, соль и капли */
+    /* 1. соль: кубики в миске, соль и капли */
     salt: function () {
-      var h = '<g transform="rotate(-4 200 130)"><rect x="70" y="40" width="260" height="180" rx="10" fill="' + C.shade + '" transform="translate(5 7)"/><rect x="70" y="40" width="260" height="180" rx="10" fill="' + C.cream + '"/>';
-      for (var i = 0; i < 4; i++) h += '<rect x="70" y="' + (52 + i * 44) + '" width="260" height="6" fill="' + C.pepper + '" opacity=".55"/>';
-      h += '</g>';
-      [[130, 95], [200, 88], [270, 98], [125, 165], [198, 172], [272, 162]].forEach(function (p, i) { h += aubRaw(p[0], p[1], 30) + salt(p[0], p[1], 10, 6.5) + drop(p[0] + 14, p[1] - 12, .9) + (i % 2 ? drop(p[0] - 12, p[1] + 10, .7) : ''); });
+      var h = bowl(200, 130, 104, '#F7F2E8') + cubes(200, 128, 30, 'raw', 1.25) + salt(200, 128, 26, 9) + drop(168, 100, 1.1) + drop(240, 150, 1) + drop(214, 96, .9) + drop(160, 164, 1);
       return svg(C.gold, h);
     },
-    /* 2. панировка: мука → яйцо → панко, кружок в процессе */
-    breading: function () {
-      var h = bowl(90, 120, 52, '#F7F2E8', dots(90, 120, 38, '#E8DFCC', 14)) +
-        bowl(200, 120, 52, '#F6C64A', '<ellipse cx="190" cy="110" rx="18" ry="10" fill="#FFE08A"/>' + circ(212, 128, 9, '#F29E1E')) +
-        bowl(310, 120, 52, '#EBC27A', dots(310, 120, 42, '#C98E3A', 26) + dots(310, 120, 40, '#FFE3A6', 18));
-      h += aubRaw(150, 205, 22) + '<path d="M180 205H252" stroke="' + C.ink + '" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M248 198l9 7-9 7" stroke="' + C.ink + '" stroke-width="3" fill="none" stroke-linecap="round"/>' + aubGold(285, 205, 22);
-      return svg(C.cream, h);
-    },
-    /* 3. решётка: противень, сетка, золотые кружки */
-    rack: function () {
-      var h = '<rect x="55" y="38" width="290" height="190" rx="14" fill="' + C.shade + '" transform="translate(5 7)"/><rect x="55" y="38" width="290" height="190" rx="14" fill="#6E6A66"/><rect x="65" y="48" width="270" height="170" rx="8" fill="#8B8782"/>';
-      for (var i = 0; i < 10; i++) h += '<path d="M' + (80 + i * 27) + ' 52V214" stroke="#D9D4CC" stroke-width="2"/>';
-      h += '<path d="M68 90H332M68 133H332M68 176H332" stroke="#D9D4CC" stroke-width="2.5"/>';
-      [[115, 92], [200, 88], [285, 94], [118, 172], [203, 176], [288, 170]].forEach(function (p) { h += aubGold(p[0], p[1], 32); });
+    /* 2. крахмал: кубики в белой пыли */
+    starch: function () {
+      var h = bowl(200, 130, 104, '#F7F2E8') + cubes(200, 128, 30, 'dust', 1.25) + dots(200, 128, 70, '#FFFFFF', 24);
+      h += spoon(300, 70, 30, .9);
       return svg(C.basil, h);
     },
-    /* 4. глазурь: кисточка мажет мисо-мёд */
-    glaze: function () {
-      var h = plate(200, 130, 112) + aubGold(150, 110, 34, 1) + aubGold(232, 98, 34, 1) + aubGold(190, 175, 34) + aubGold(268, 170, 30, 1);
-      h += '<g transform="translate(214 168) rotate(-38)"><rect x="0" y="-6" width="120" height="12" rx="6" fill="' + C.crust + '"/><rect x="-6" y="-9" width="14" height="18" rx="3" fill="#C9B49A"/><path d="M-6-9H-30Q-38 0-30 9H-6Z" fill="#A9561A"/></g>';
+    /* 3. жарка: кубики шипят в масле */
+    fry: function () {
+      var h = pan(185, 130, 104, circ(185, 130, 92, '#C98A2A', ' opacity=".35"') + cubes(185, 130, 28, 'gold', 1.2) + bubbles(185, 130, 86, 28), -15);
       return svg(C.pepper, h);
     },
     /* 5. гнёт: бёдра кожей вниз под пергаментом и кастрюлей */

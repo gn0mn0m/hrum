@@ -31,6 +31,6 @@
   var queued = false; var mo = new MutationObserver(function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; ticks(); fades(); }); });
   document.addEventListener('DOMContentLoaded', function () { mo.observe(document.body, { childList: true, subtree: true }); ticks(); fades(); });
   if (document.readyState !== 'loading') { mo.observe(document.body, { childList: true, subtree: true }); }
-  document.addEventListener('click', function (e) { var b = e.target.closest('[data-new], [data-surprise], [data-next]'); if (b && !b.closest('[data-week-sheet]')) sparkle(b, 10); }, true);
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-new], [data-surprise]'); if (b && !b.closest('[data-week-sheet]')) sparkle(b, 10); }, true);
   Z.fx = { ticks: ticks, fades: fades, sparkle: sparkle };
 })();
