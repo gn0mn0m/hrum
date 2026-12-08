@@ -838,3 +838,5 @@ html, body, #app, .view, .pane { background-color: var(--bg) !important; backgro
 .ing-box { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--line-2); display: inline-flex; align-items: center; justify-content: center; }
 .ing-home[aria-pressed="true"] .ing-box { background: var(--ok); border-color: var(--ok); color: #fff; }
 .ing-box .ico { width: 14px; height: 14px; }
+.cook-top .ck-fs { margin-left: -12px; margin-right: 4px; }
+.cook-top #ckPos { flex: 1; }

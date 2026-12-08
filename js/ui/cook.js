@@ -132,7 +132,7 @@
   function shell() {
     var el = document.createElement('div'); el.className = 'cook'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Готовка: ' + C.r.title);
     el.innerHTML = '<div class="cook-in"><div class="prog" role="tablist" aria-label="Шаги"></div>' +
-      '<div class="cook-top"><span id="ckPos"></span>' + (FS() ? '<button type="button" class="icon-btn" data-fs aria-label="На весь экран"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>' : '') + '<button type="button" class="icon-btn" data-close aria-label="Закрыть готовку">' + Z.icon('x') + '</button></div>' +
+      '<div class="cook-top">' + (FS() ? '<button type="button" class="icon-btn ck-fs" data-fs aria-label="На весь экран"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>' : '') + '<span id="ckPos"></span><button type="button" class="icon-btn" data-close aria-label="Закрыть готовку">' + Z.icon('x') + '</button></div>' +
       '<div class="tdock" id="tdock"></div><div class="slides" id="slides"></div>' +
       '<div class="cook-nav"><button type="button" class="prev" data-prev aria-label="Назад">' + Z.icon('back') + '</button><button type="button" class="next" data-next></button></div></div>';
     return el;
