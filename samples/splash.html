@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хрум — заставка</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1C120C;overflow:hidden}
+.stage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;position:relative}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(242,169,59,.28),rgba(242,169,59,0) 65%);animation:glow 2.6s ease-out both}
+.cookie{width:190px;height:190px;position:relative;animation:drop .7s cubic-bezier(.3,1.6,.5,1) both}
+.cookie svg{width:100%;height:100%;overflow:visible}
+.bite{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:bite .16s ease-out forwards}
+.b1{animation-delay:.85s}.b2{animation-delay:1.15s}.b3{animation-delay:1.45s}
+.crumb{opacity:0;animation:fly .7s ease-out forwards}
+.c1{--x:46px;--y:-60px;animation-delay:.87s}.c2{--x:70px;--y:-20px;animation-delay:1.17s}.c3{--x:56px;--y:30px;animation-delay:1.47s}.c4{--x:24px;--y:-78px;animation-delay:1.2s}.c5{--x:82px;--y:6px;animation-delay:1.5s}
+.chomp{animation:chomp .3s ease-in-out .85s 3}
+.word{display:flex;font-family:'Unbounded';font-weight:900;font-size:88px;letter-spacing:-4px;color:#FFF1DF;line-height:1}
+.word span{display:inline-block;opacity:0;transform:translateY(40px) rotate(-8deg);animation:pop .5s cubic-bezier(.3,1.7,.5,1) forwards}
+.word span:nth-child(1){animation-delay:1.75s}.word span:nth-child(2){animation-delay:1.85s}.word span:nth-child(3){animation-delay:1.95s}.word span:nth-child(4){animation-delay:2.05s}
+.tag{font-family:'Unbounded';font-weight:600;font-size:17px;color:#F2A93B;opacity:0;animation:fade .5s ease 2.4s forwards;letter-spacing:.2px}
+@keyframes drop{from{transform:translateY(-140px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes bite{to{transform:scale(1)}}
+@keyframes fly{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(160deg)}}
+@keyframes chomp{50%{transform:scale(.94) rotate(-4deg)}}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes glow{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+.again{position:absolute;bottom:24px;font:500 15px 'Golos Text',sans-serif;color:#D9C4AE;background:none;border:1px solid #5A4536;border-radius:999px;height:44px;padding:0 18px;cursor:pointer}
+</style></head><body>
+<div class="stage" id="st">
+<div class="glow"></div>
+<div class="cookie"><div class="chomp" style="width:100%;height:100%"><svg viewBox="0 0 120 120" role="img" aria-label="Хрум"><defs><mask id="m"><rect x="-20" y="-20" width="160" height="160" fill="#fff"/><circle class="bite b1" cx="104" cy="22" r="17" fill="#000"/><circle class="bite b2" cx="113" cy="45" r="15" fill="#000"/><circle class="bite b3" cx="84" cy="11" r="15" fill="#000"/></mask></defs>
+<g mask="url(#m)"><circle cx="60" cy="62" r="54" fill="#F2A93B"/><circle cx="60" cy="62" r="42" fill="none" stroke="#D98E2B" stroke-width="3" stroke-dasharray="2 9"/><circle cx="40" cy="56" r="6" fill="#9C5514"/><circle cx="62" cy="84" r="6" fill="#9C5514"/><circle cx="34" cy="82" r="4.5" fill="#9C5514"/><circle cx="70" cy="44" r="4" fill="#9C5514"/><circle cx="88" cy="70" r="4" fill="#9C5514"/></g>
+<circle class="crumb c1" cx="100" cy="24" r="4" fill="#F2A93B"/><circle class="crumb c4" cx="96" cy="20" r="3" fill="#F2A93B"/><circle class="crumb c2" cx="108" cy="44" r="4.5" fill="#F2A93B"/><circle class="crumb c5" cx="110" cy="48" r="3" fill="#D98E2B"/><circle class="crumb c3" cx="86" cy="14" r="3.5" fill="#F2A93B"/></svg></div></div>
+<div class="word"><span>х</span><span>р</span><span>у</span><span>м</span></div>
+<p class="tag" style="margin:0">готовим · ржём · считаем КБЖУ</p>
+<button class="again" type="button" onclick="var s=document.getElementById('st');var c=s.cloneNode(true);s.replaceWith(c)">Ещё раз</button>
+</div>
+<script>
+/* ?t=1.2 — заморозить кадр (для скриншотов) */
+var t=new URLSearchParams(location.search).get('t');
+if(t!==null)addEventListener('load',function(){setTimeout(function(){document.getAnimations().forEach(function(a){a.pause();a.currentTime=parseFloat(t)*1000})},300)});
+</script>
+</body></html>
