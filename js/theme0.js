@@ -1,0 +1,2 @@
+/* тема до первой отрисовки — без вспышки белого (отдельным файлом: политика безопасности запрещает встроенные скрипты) */
+(function(){try{var t=JSON.parse(localStorage.getItem('kuking:theme')||'"auto"'),a=JSON.parse(localStorage.getItem('kuking:accent')||'"saffron"');}catch(e){t='auto';a='saffron'}var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');if(a==='beet'||a==='sorrel')document.documentElement.setAttribute('data-accent',a)})();

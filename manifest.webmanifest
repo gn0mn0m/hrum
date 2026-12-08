@@ -1,0 +1,17 @@
+{
+  "name": "Хрум",
+  "short_name": "Хрум",
+  "description": "Книга рецептов, план недели, покупки и готовка по шагам.",
+  "lang": "ru",
+  "start_url": "./#/today",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1C120C",
+  "theme_color": "#FBF5EC",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

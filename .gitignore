@@ -1,0 +1,14 @@
+# секреты — никогда в репозиторий
+.env
+*.env
+!deploy/.env.example
+*.pem
+*.key
+# резервные копии базы и данных пользователей — только у себя
+backup/
+*.sql.gz
+*.dump
+# служебное
+.DS_Store
+tools/libgen/out-*/
+fonts/
