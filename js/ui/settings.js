@@ -39,7 +39,7 @@
       : ps === 'install' ? '<p class="small" style="margin-top:10px">На iPhone напоминания работают из приложения на экране «Домой»: Safari → Поделиться → «На экран „Домой“». Открой оттуда и включи здесь.</p>'
       : ps === 'denied' ? '<p class="small" style="margin-top:10px">Запрещены в настройках телефона: Настройки → Уведомления → Хрум.</p>'
       : ps === 'nope' ? '<p class="small" style="margin-top:10px">Этот браузер не умеет уведомления.</p>'
-      : '<button type="button" class="btn btn-act btn-wide" data-pon style="margin-top:10px"' + (u ? '' : ' disabled') + '>Включить напоминания</button>';
+      : '<button type="button" class="btn btn-act btn-wide" data-pon style="margin-top:10px"' + (u || !(window.KukingStore && KukingStore.enabled) ? '' : ' disabled') + '>Включить напоминания</button>';
     h += '<p class="err" id="perr" hidden></p><button type="button" class="btn btn-soft btn-wide" data-pcfg style="margin-top:10px">Во сколько ем, день закупки, мясо</button></details>';
 
     /* 3. вкусы, посуда, тело — всё, что учитывает нейросеть */

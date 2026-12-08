@@ -8,7 +8,7 @@
   function render() {
     var P = D.pantry(), have = function (n) { return P.some(function (p) { return D.low(p.name) === D.low(n); }); };
     var h = '<header class="top"><h1 class="d1">Дома</h1>' + Z.settings.btn() + '</header>' +
-      '<p class="muted" style="margin-top:6px">Что есть на кухне. Это не попадёт в список покупок.</p>' +
+      '<p class="muted" style="margin-top:6px">Что есть на кухне. Тапнул «кончилось» — продукт сам уходит в покупки.</p>' +
       '<form id="pf" class="row" style="margin-top:14px"><label class="sr" for="pin">Что есть дома</label><input id="pin" class="inp" placeholder="Молоко, яйца, сыр…" autocomplete="off" enterkeyhint="done"><button class="btn btn-act" aria-label="Добавить">' + Z.icon('plus') + '</button></form>';
     if (P.length) {
       var L = P.map(function (p, i) { return [p.name, i]; }).sort(function (a, b) { return a[0].localeCompare(b[0], 'ru'); });
@@ -19,12 +19,12 @@
     if (Q.length) h += '<p class="grp">Частое — тапни, если есть</p><div class="pan-chips">' + Q.map(function (n) { return '<button type="button" class="pan-chip pan-q" data-pq="' + E(n) + '">' + Z.icon('plus', 'ico-s') + E(n) + '</button>'; }).join('') + '</div>';
     return h;
   }
-  function add(name) { name = String(name || '').trim(); if (!name) return; name = name.charAt(0).toUpperCase() + name.slice(1); D.pPut({ name: name, amount: null, unit: '', exp: null, noexp: true }); }
+  function add(name) { name = String(name || '').trim(); if (!name) return; name = name.charAt(0).toUpperCase() + name.slice(1); D.shopDropExtra(name); D.pPut({ name: name, amount: null, unit: '', exp: null, noexp: true }); }
   function mount(el) {
     el.onclick = function (e) {
       var b;
       if ((b = e.target.closest('[data-pq]'))) { add(b.getAttribute('data-pq')); Z.haptic(6); return; }
-      if ((b = e.target.closest('[data-pout]'))) { var i = +b.getAttribute('data-pout'), x = D.pDel(i); Z.haptic(8); Z.toast('«' + x.name + '» кончилось', 'Вернуть', function () { D.pUndo(i, x); }); }
+      if ((b = e.target.closest('[data-pout]'))) { var i = +b.getAttribute('data-pout'), x = D.pDel(i); D.shopAddExtra(x.name); Z.haptic(8); Z.toast('«' + x.name + '» — в покупки', 'Вернуть', function () { D.pUndo(i, x); D.shopDropExtra(x.name); }); }
     };
     el.onsubmit = function (e) {
       if (e.target.id !== 'pf') return; e.preventDefault();

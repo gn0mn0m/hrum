@@ -12,6 +12,9 @@
     h += '<div class="hero hero-xl">' + Z.img.html(r, '', 'height:100%') + '<button type="button" class="icon-btn back" data-back aria-label="Назад">' + Z.icon('back') + '</button><button type="button" class="icon-btn hero-heart" data-fav="' + E(r.id) + '" aria-pressed="' + D.isFav(r.id) + '" aria-label="В избранное">' + Z.icon('heart') + '</button></div>';
     h += '<div class="rcard"><p class="r-kicker">' + E(r.drink ? 'Коктейль' : D.MODE[D.mode(r)]) + (r.meta && r.meta.cuisine && !r.drink ? ' · ' + E(r.meta.cuisine) : '') + '</p>';
     h += '<h1 class="d2" style="margin-top:6px">' + E(r.title) + '</h1>';
+    h += '<div class="bar portions-top" style="margin-top:14px"><div><p style="font-weight:600">' + g + ' ' + Z.plural(g, 'порция', 'порции', 'порций') + '</p><p class="small muted">' + (k && k.kcal && !r.drink ? 'всего ' + Math.round(k.kcal * g) + ' ккал · Б ' + Math.round((k.p || 0) * g) + ' · Ж ' + Math.round((k.f || 0) * g) + ' · У ' + Math.round((k.c || 0) * g) : 'в рецепте ' + r.baseGuests) + '</p></div><div class="stepper">' +
+      '<button type="button" class="icon-btn" data-g="-1" aria-label="Меньше порций">' + Z.icon('minus') + '</button><span class="num" aria-live="polite">' + g + '</span>' +
+      '<button type="button" class="icon-btn" data-g="1" aria-label="Больше порций">' + Z.icon('plus') + '</button></div></div>';
     if (r.tagline) h += '<p class="lead" style="font-size:16px;color:var(--muted)">' + E(r.tagline.replace(/\s·\s/g, ', ')) + '</p>';
     var miss = D.kitMiss ? D.kitMiss(r) : [], avd = D.avoidHit ? D.avoidHit(r) : null;
     if (miss.length || avd) h += '<p class="small" style="margin-top:8px;color:var(--muted)">' + (avd ? Z.icon('alert', 'ico-s') + 'Тут есть то, что ты не любишь: ' + E(avd) + '. ' : '') + (miss.length ? Z.icon('pan', 'ico-s') + 'Понадобится: ' + E(miss.join(', ').toLowerCase()) + ' — у тебя не отмечено.' : '') + '</p>';
@@ -32,10 +35,6 @@
     var me = r.drink ? null : D.forMe(r);
     if (me && Math.abs(me.f - 1) >= 0.1) h += '<div class="forme"><span aria-hidden="true">' + Z.icon('scale') + '</span><div><p style="font-weight:600">Под тебя: порция ×' + String(me.f).replace('.', ',') + '</p><p class="small muted">' + E(me.why) + ' — это ≈ ' + me.kcal + ' ккал и ' + me.p + ' г белка. Кладёшь на тарелку в ' + String(me.f).replace('.', ',') + ' раза ' + (me.f > 1 ? 'больше' : 'меньше') + ' обычной порции.</p></div></div>';
     if (Z.duo && r.menu) h += Z.duo.page(r, g);
-    h += '<div class="bar" style="margin-top:18px"><div><p style="font-weight:600">Порции</p><p class="small muted">в рецепте ' + r.baseGuests + '</p></div><div class="stepper">' +
-      '<button type="button" class="icon-btn" data-g="-1" aria-label="Меньше порций">' + Z.icon('minus') + '</button><span class="num" aria-live="polite">' + g + '</span>' +
-      '<button type="button" class="icon-btn" data-g="1" aria-label="Больше порций">' + Z.icon('plus') + '</button></div></div>';
-
     /* продукты по группам */
     h += '<section class="sec"><h2 class="h-sec">Что нужно</h2>';
     var groups = r.groups || ['Продукты'];

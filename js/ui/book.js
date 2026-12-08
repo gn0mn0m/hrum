@@ -32,7 +32,7 @@
     h += '<div id="bookList">' + listHTML(items) + '</div>';
     var bin = D.binned().length;
     if (bin) h += '<p style="text-align:center;margin-top:24px"><button type="button" class="btn btn-ghost" data-bin>Корзина: ' + bin + ' ' + Z.plural(bin, 'рецепт', 'рецепта', 'рецептов') + '</button></p>';
-    h += '<button type="button" class="btn btn-brand" data-new style="position:fixed;right:max(20px, calc(50% - 300px));bottom:calc(var(--tab-h) + var(--safe-b) + 16px);z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.18)">' + Z.icon('plus') + 'Новый рецепт</button>';
+    if (window.KukingStore && KukingStore.enabled) h += '<button type="button" class="btn btn-brand" data-new style="position:fixed;right:max(20px, calc(50% - 300px));bottom:calc(var(--tab-h) + var(--safe-b) + 16px);z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.18)">' + Z.icon('plus') + 'Новый рецепт</button>';
     return h;
   }
   /* подборки, как в кулинарных приложениях: по времени, белку, лёгкости, типу блюда и поводу (рецепт может быть в нескольких) */

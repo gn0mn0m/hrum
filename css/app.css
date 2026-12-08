@@ -455,7 +455,7 @@ input, textarea, select { font-size: 16px !important; }
 .all-set .tool[aria-pressed="true"], .all-set .chk[aria-checked="true"] .chk-box { animation: rattle .5s ease-in-out infinite; }
 .all-set .tool[aria-pressed="true"]:nth-child(2n) { animation-delay: -.15s; }
 .all-set .tool[aria-pressed="true"]:nth-child(3n) { animation-delay: -.3s; }
-@keyframes rattle { 0%, 100% { transform: translateY(-3px) rotate(0); } 25% { transform: translateY(-6px) rotate(-2.5deg); } 75% { transform: translateY(-1px) rotate(2.5deg); } }
+@keyframes rattle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-1.2deg); } 75% { transform: rotate(1.2deg); } }
 .go-ov { position: fixed; left: 50%; top: 50%; z-index: 200; pointer-events: none; display: grid; justify-items: center; gap: 6px; text-align: center;
   padding: 26px 34px 22px; border-radius: 26px; background: color-mix(in srgb, var(--cook-bg) 88%, transparent); border: 2px solid var(--act); color: var(--cook-ink);
   box-shadow: 0 30px 80px -20px rgba(0,0,0,.6), 0 0 60px color-mix(in srgb, var(--act) 40%, transparent); backdrop-filter: blur(10px);
@@ -538,10 +538,7 @@ input, textarea, select { font-size: 16px !important; }
 .card-meta { display: block; margin-top: 6px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- фон: тёплый и живой, на компьютере — аккуратная колонка приложения на мягком фоне без полос ---------- */
-body { background:
-  radial-gradient(120% 60% at 50% -10%, color-mix(in srgb, var(--act) 16%, transparent), transparent 60%),
-  radial-gradient(80% 50% at 100% 100%, color-mix(in srgb, var(--act) 9%, transparent), transparent 70%),
-  var(--bg); background-attachment: scroll; background-repeat: no-repeat; background-size: 100% 900px, 100% 100%, auto; }
+body { background: var(--bg); }
 @media (min-width: 700px) {
   #app { background: transparent; }
   .tabs { background: transparent; border-top: 0; }
@@ -716,7 +713,6 @@ body { background: var(--bg); }
 .ph-heart .ico { width: 18px; height: 18px; }
 .ph-heart[aria-pressed="true"] { background: var(--act); color: var(--act-ink); }
 .ph-heart[aria-pressed="true"] .ico { fill: currentColor; }
-.all-set .tool[aria-pressed="true"], .all-set .chk[aria-checked="true"] .chk-box { animation-iteration-count: 1; }
 /* фирменная деталь: «твоя порция» — как показание кухонных весов */
 .scale { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 6px; color: var(--ink); white-space: nowrap; }
 .chip .ico-s, .utabs .ico-s { margin-right: 6px; color: currentColor; opacity: .8; }
@@ -826,3 +822,13 @@ body { background: var(--bg); }
 .share-row .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .share-cook .btn { background: var(--cook-soft); color: var(--cook-ink); border-color: var(--cook-line); }
 .slide .d2 { font-size: clamp(26px, 7.4vw, 44px); line-height: 1.05; }
+
+/* фон везде один сплошной цвет: без градиентов, полос и скачков при переходах */
+html, body, #app, .view, .pane { background-color: var(--bg) !important; background-image: none !important; }
+.tool[aria-pressed="true"] { transform: none; }
+
+.ck-g { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; margin-right: 4px; color: var(--cook-ink); font-size: 13px; white-space: nowrap; }
+.ck-g button { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--cook-line); background: transparent; color: var(--cook-ink); font-size: 18px; line-height: 1; }
+.ck-g b { font-weight: 600; padding: 0 6px; }
+@media (max-width: 420px) { .cook-top #ckPos { display: none; } }
+.tools { gap: 10px; }

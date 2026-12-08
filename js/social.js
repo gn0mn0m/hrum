@@ -164,12 +164,16 @@
     return Promise.resolve(call).then(function (r) { if (r.status === 404 && i + 1 < FNS.length) return fn(action, extra, i + 1); if (!r.ok) throw new Error('Сервер уведомлений ответил ' + r.status); return r.json(); });
   }
   function b64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var raw = atob(s), a = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i); return a; }
+  function isStatic() { return !(window.KukingStore && KukingStore.enabled); }
   function pushState() {
+    if (isStatic()) { if (!window.Notification) return /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone ? 'install' : 'nope'; if (Notification.permission === 'denied') return 'denied'; return Notification.permission === 'granted' && Z.ls.get('kuking:push', null) ? 'on' : 'off'; }
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !window.Notification) return /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone ? 'install' : 'nope';
     if (Notification.permission === 'denied') return 'denied';
     return Notification.permission === 'granted' && Z.ls.get('kuking:push', null) ? 'on' : 'off';
   }
   function enablePush() {
+    /* без сервера: только разрешение браузера; уведомления шлёт само приложение (Z.notify), пока оно открыто или свёрнуто */
+    if (isStatic()) return Notification.requestPermission().then(function (perm) { if (perm !== 'granted') throw new Error('Уведомления не разрешены в браузере'); Z.ls.set('kuking:push', '1'); Z.notify('Хрум на связи', 'Так будут выглядеть напоминания и таймеры.'); });
     return Notification.requestPermission().then(function (perm) {
       if (perm !== 'granted') throw new Error('Уведомления не разрешены');
       return Promise.all([navigator.serviceWorker.ready, fn('init')]);

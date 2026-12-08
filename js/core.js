@@ -197,10 +197,51 @@
   Z.shareList = function (how, title, lines, hash) {
     var text = title + '\n' + lines.join('\n').replace(/^\n+/, '\n');
     if (how === 'tg') {
+      /* сначала приложение Telegram (tg://), если его нет — веб-версия через 1,5 с. Текст ещё и в буфер, чтобы вставить руками */
       var url = location.origin + location.pathname + (hash || '');
-      window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener');
+      copy(text).catch(function () {});
+      var left = false, onHide = function () { left = true; };
+      document.addEventListener('visibilitychange', onHide, { once: true }); window.addEventListener('blur', onHide, { once: true });
+      location.href = 'tg://msg_url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+      setTimeout(function () { if (!left && !document.hidden) { var w = window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank'); if (!w) Z.toast('Список скопирован — вставь в Telegram'); } }, 1500);
       return;
     }
     copy(text).then(function () { Z.toast('Скопировал список'); }, function () { Z.toast('Не вышло скопировать'); });
   };
+})();
+
+/* Уведомления без сервера: показывает само приложение через service worker.
+   Работают, пока вкладка или приложение открыты (можно свёрнутыми). Закрыл полностью — молчат: без сервера иначе нельзя. */
+(function () {
+  'use strict';
+  var Z = window.Z;
+  Z.notify = function (title, body, tag) {
+    try {
+      if (!('Notification' in window) || Notification.permission !== 'granted' || !Z.ls.get('kuking:push', null)) return;
+      var o = { body: body || '', tag: tag || 'hrum', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', vibrate: [200, 100, 200] };
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(function (reg) { reg.showNotification(title, o); });
+      else new Notification(title, o);
+    } catch (e) {}
+  };
+  /* раз в минуту: пора начинать готовить (за время рецепта до «сажусь есть»), закупка в выбранный день в 10:00 */
+  function hm(d) { return d.getHours() * 60 + d.getMinutes(); }
+  function tick() {
+    var D = Z.data; if (!D || !D.cfg) return;
+    var now = new Date(), day = Z.today(), c = D.cfg() || {}, sent = Z.ls.get('kuking:nsent', {}) || {}, ids = D.dayIds ? D.dayIds(day) : [];
+    if (c.cook && ids.length) {
+      var p = String(c.cook).split(':'), eat = (+p[0]) * 60 + (+p[1] || 0);
+      ids.forEach(function (id) {
+        var r = D.byId(id); if (!r || (D.isCooked && D.isCooked(day, id))) return;
+        var start = eat - (D.total(r) || 60), key = day + ':' + id;
+        if (!sent[key] && hm(now) >= start - 10 && hm(now) < eat) { sent[key] = 1; Z.notify('Через 10 минут начинаем', r.title + ' — к ' + c.cook + '. Достань продукты.', 'cook-' + id); }
+      });
+    }
+    if (c.shopDay != null && now.getDay() === +c.shopDay && hm(now) >= 600 && !sent['shop:' + day] && D.shopList) {
+      var left = D.shopList().filter(function (x) { return !x.got && !x.home; }).length;
+      sent['shop:' + day] = 1; if (left) Z.notify('Сегодня закупка', left + ' ' + Z.plural(left, 'позиция', 'позиции', 'позиций') + ' в списке.', 'shop');
+    }
+    Object.keys(sent).forEach(function (k) { if (k.slice(-10) < Z.addDays(day, -3) && k.indexOf(day) < 0 && /\d{4}-\d\d-\d\d/.test(k) && k.match(/\d{4}-\d\d-\d\d/)[0] < Z.addDays(day, -3)) delete sent[k]; });
+    Z.ls.set('kuking:nsent', sent);
+  }
+  setInterval(tick, 60000); setTimeout(tick, 5000);
 })();

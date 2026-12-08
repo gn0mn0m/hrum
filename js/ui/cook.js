@@ -40,6 +40,7 @@
     (r.groups || ['Продукты']).forEach(function (gn, gi) {
       var items = (r.ingredients || []).filter(function (x) { return (x.g || 0) === gi; }); if (!items.length) return;
       out.push(''); out.push(gn + ':');
+      items = items.filter(function (x) { return !C.st.have[x.id]; }); if (!items.length) { out.pop(); out.pop(); return; }
       items.forEach(function (x) { var qq = x.amount == null ? (x.unitText || '') : Z.fmtNum(D.scale(x, x.amount, C.g, r.baseGuests)) + ' ' + x.unit; out.push('— ' + x.name + (qq ? ' — ' + qq : '')); });
     });
     return out;
@@ -113,8 +114,10 @@
         '<div class="scale" style="margin-top:16px">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { var v = D.review(r.id); return '<button type="button" data-rate="' + n + '" aria-pressed="' + (!!v && v.score === n) + '" style="background:var(--cook-soft);border-color:var(--cook-line);color:var(--cook-ink)">' + n + '</button>'; }).join('') + '</div>' +
         '<button type="button" class="btn btn-act btn-wide" data-finish style="margin-top:18px">Готово</button></div>';
     }
-    return '<div class="slide" data-i="' + i + '">' + h + '</div>';
+    var full = s.type === 'shop' ? (r.ingredients || []).every(function (x) { return C.st.have[x.id]; }) : s.type === 'tools' ? allTools().every(function (id) { return C.st.tools[id]; }) : false;
+    return '<div class="slide' + (full ? ' all-set' : '') + '" data-i="' + i + '">' + h + '</div>';
   }
+  function allTools() { var a = []; (C.r.tools || []).forEach(function (z) { (z.items || []).forEach(function (x) { a.push(x.id); }); }); return a; }
 
   /* ---------- каркас ---------- */
   /* на весь экран: Chrome, Safari на маке, Android; на iPhone API нет — кнопку не показываем */
@@ -128,7 +131,7 @@
   function shell() {
     var el = document.createElement('div'); el.className = 'cook'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Готовка: ' + C.r.title);
     el.innerHTML = '<div class="cook-in"><div class="prog" role="tablist" aria-label="Шаги"></div>' +
-      '<div class="cook-top"><span id="ckPos"></span>' + (FS() ? '<button type="button" class="icon-btn" data-fs aria-label="На весь экран"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>' : '') + '<button type="button" class="icon-btn" data-close aria-label="Закрыть готовку">' + Z.icon('x') + '</button></div>' +
+      '<div class="cook-top"><span id="ckPos"></span><span class="ck-g" aria-label="Порции"><button type="button" data-cg="-1" aria-label="Меньше порций">−</button><b id="ckG"></b><button type="button" data-cg="1" aria-label="Больше порций">+</button></span>' + (FS() ? '<button type="button" class="icon-btn" data-fs aria-label="На весь экран"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>' : '') + '<button type="button" class="icon-btn" data-close aria-label="Закрыть готовку">' + Z.icon('x') + '</button></div>' +
       '<div class="tdock" id="tdock"></div><div class="slides" id="slides"></div>' +
       '<div class="cook-nav"><button type="button" class="prev" data-prev aria-label="Назад">' + Z.icon('back') + '</button><button type="button" class="next" data-next></button></div></div>';
     return el;
@@ -145,6 +148,7 @@
     C.el.querySelector('[data-prev]').disabled = C.idx === 0;
     C.el.querySelector('[data-prev]').style.opacity = C.idx === 0 ? .35 : 1;
     var st = C.sl.filter(function (s) { return s.type === 'step'; }), si = st.indexOf(C.sl[C.idx]);
+    var kk = D.kcal(C.r) || {}; C.el.querySelector('#ckG').textContent = C.g + ' ' + Z.plural(C.g, 'порция', 'порции', 'порций') + (kk.kcal ? ' · ' + Math.round(kk.kcal * C.g) + ' ккал' : '');
     C.el.querySelector('#ckPos').textContent = si >= 0 ? 'Шаг ' + (si + 1) + ' из ' + st.length : C.r.title;
   }
   function show(i, dir) {
@@ -205,6 +209,7 @@
     try { if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 600]); } catch (e) {}
     beep(); var n = 0; clearInterval(beepT); beepT = setInterval(function () { if (++n > 5) return clearInterval(beepT); beep(); }, 1500);
     Z.toast(x.label + ': время вышло', 'Стоп', stopAlarm);
+    if (Z.notify) Z.notify(x.label + ': время вышло', 'Возвращайся к плите.', 'timer');
   }
   function stopAlarm() { clearInterval(beepT); try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) {} }
 
@@ -215,7 +220,7 @@
     var ov = document.createElement('div'); ov.className = 'go-ov';
     ov.innerHTML = '<b>' + E(title) + '</b><span>' + E(sub) + '</span><i><u></u></i>';
     document.body.appendChild(ov); requestAnimationFrame(function () { ov.classList.add('on'); });
-    setTimeout(function () { ov.classList.remove('on'); setTimeout(function () { ov.remove(); }, 400); scope.classList.remove('all-set'); if (C && C.idx === at && at < C.sl.length - 1) show(at + 1, 1); }, 2200);
+    setTimeout(function () { ov.classList.remove('on'); setTimeout(function () { ov.remove(); }, 400); if (C && C.idx === at && at < C.sl.length - 1) show(at + 1, 1); }, 2200);
   }
 
   /* ---------- открыть / закрыть ---------- */
@@ -253,13 +258,14 @@
       var b;
       if (e.target.closest('[data-close]')) return close();
       if (e.target.closest('[data-fs]')) { fsToggle(); return; }
+      if ((b = e.target.closest('[data-cg]'))) { C.g = Math.max(1, Math.min(16, C.g + +b.getAttribute('data-cg'))); if (!C.day || C.day === Z.today()) Z.ls.set('kuking:g5:' + C.r.id, C.g); Z.haptic(6); show(C.idx, 0); return; }
       if ((b = e.target.closest('[data-share]'))) { Z.shareList(b.getAttribute('data-share'), C.r.title + ' · ' + C.g + ' ' + Z.plural(C.g, 'порция', 'порции', 'порций'), shopLines(), '#/r/' + encodeURIComponent(C.r.id)); return; }
       if (e.target.closest('[data-next]')) { Z.haptic(6); if (C.idx >= C.sl.length - 1) return finish(); return show(C.idx + 1, 1); }
       if (e.target.closest('[data-prev]')) { Z.haptic(6); return show(C.idx - 1, -1); }
       if ((b = e.target.closest('[data-go]'))) { var i = +b.getAttribute('data-go'); if (i !== C.idx) show(i, i > C.idx ? 1 : -1); return; }
-      if ((b = e.target.closest('[data-have]'))) { var k = b.getAttribute('data-have'); C.st.have[k] = !C.st.have[k]; save(); b.setAttribute('aria-checked', !!C.st.have[k]); b.querySelector('.chk-name').style.color = C.st.have[k] ? 'var(--cook-muted)' : ''; b.querySelector('.chk-box').style.background = C.st.have[k] ? 'var(--act)' : 'transparent'; b.querySelector('.chk-box').style.borderColor = C.st.have[k] ? 'var(--act)' : 'var(--cook-line)'; Z.haptic(5);
+      if ((b = e.target.closest('[data-have]'))) { var k = b.getAttribute('data-have'); C.st.have[k] = !C.st.have[k]; save(); if (!C.st.have[k]) { var sl0 = b.closest('.slide'); if (sl0) sl0.classList.remove('all-set'); } b.setAttribute('aria-checked', !!C.st.have[k]); b.querySelector('.chk-name').style.color = C.st.have[k] ? 'var(--cook-muted)' : ''; b.querySelector('.chk-box').style.background = C.st.have[k] ? 'var(--act)' : 'transparent'; b.querySelector('.chk-box').style.borderColor = C.st.have[k] ? 'var(--act)' : 'var(--cook-line)'; Z.haptic(5);
         if (C.st.have[k] && (C.r.ingredients || []).every(function (x) { return C.st.have[x.id]; })) allSet('Всё на столе', 'Продукты собраны, едем дальше', b.closest('.slide') || C.el); return; }
-      if ((b = e.target.closest('[data-tool]'))) { var t = b.getAttribute('data-tool'), on = !C.st.tools[t]; C.st.tools[t] = on; save(); b.setAttribute('aria-pressed', on); b.style.background = on ? 'var(--act)' : 'var(--cook-soft)'; b.style.borderColor = on ? 'var(--act)' : 'var(--cook-line)'; b.style.color = on ? 'var(--act-ink)' : 'var(--cook-ink)'; Z.haptic(5);
+      if ((b = e.target.closest('[data-tool]'))) { var t = b.getAttribute('data-tool'), on = !C.st.tools[t]; C.st.tools[t] = on; save(); if (!on) { var sl1 = b.closest('.slide'); if (sl1) sl1.classList.remove('all-set'); } b.setAttribute('aria-pressed', on); b.style.background = on ? 'var(--act)' : 'var(--cook-soft)'; b.style.borderColor = on ? 'var(--act)' : 'var(--cook-line)'; b.style.color = on ? 'var(--act-ink)' : 'var(--cook-ink)'; Z.haptic(5);
         var all = []; (C.r.tools || []).forEach(function (z) { (z.items || []).forEach(function (x) { all.push(x.id); }); });
         if (on && all.every(function (id) { return C.st.tools[id]; })) allSet('Посуда на месте', 'Погнали готовить', b.closest('.slide') || C.el); return; }
       if ((b = e.target.closest('[data-act]'))) { var a = b.getAttribute('data-act'); C.st.done[a] = !C.st.done[a]; save(); b.setAttribute('aria-checked', !!C.st.done[a]); Z.haptic(5); return; }

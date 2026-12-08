@@ -316,6 +316,7 @@
     if (s.day) shop.skip[s.id + '|' + s.day] = 1; else shop.recipes = shop.recipes.filter(function (x) { return x.id !== s.id; });
     saveShop(); Z.emit('change');
   };
+  D.shopDropExtra = function (name) { var n = low(clean(name)); var before = shop.extra.length; shop.extra = shop.extra.filter(function (x) { return low(x.name) !== n; }); if (shop.extra.length !== before) { saveShop(); Z.emit('change'); } };
   D.shopAddExtra = function (name, q) { name = clean(name); if (!name) return; shop.extra.push({ name: name.slice(0, 60), q: (q || '').slice(0, 20), id: 'x' + Date.now() }); saveShop(); Z.emit('change'); };
   /* единый список: всё, что нужно для рецептов, без пропусков. Кладовка вычитается, но ничего не прячется молча */
   D.shopList = function () {
