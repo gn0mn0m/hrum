@@ -144,7 +144,7 @@
   };
   D.planRemove = function (k, id) { plan.days[k] = (plan.days[k] || []).filter(function (x) { return x !== id; }); delete plan.guests[k + '|' + id]; savePlan(); Z.emit('change'); };
   D.planMove = function (k, id, k2) { var g = plan.guests[k + '|' + id]; D.planRemove(k, id); D.planAdd(k2, id, g); };
-  D.guestsFor = function (k, id) { var r = D.byId(id); return plan.guests[k + '|' + id] || (r ? r.baseGuests : 2); };
+  D.guestsFor = function (k, id) { var r = D.byId(id); return plan.guests[k + '|' + id] || (r ? r.defaultGuests || r.baseGuests : 2); };
   D.setGuests = function (k, id, n) { plan.guests[k + '|' + id] = n; savePlan(); Z.emit('change'); };
   D.nextCook = function (id) { var t = Z.today(); return Object.keys(plan.days).sort().filter(function (k) { return k >= t && plan.days[k].indexOf(id) >= 0; })[0] || null; };
 
@@ -311,7 +311,7 @@
   };
   D.shopAddRecipe = function (id, guests) {
     var r = D.byId(id); if (!r) return;
-    shop.recipes = shop.recipes.filter(function (x) { return x.id !== id; }); shop.recipes.push({ id: id, guests: guests || r.baseGuests });
+    shop.recipes = shop.recipes.filter(function (x) { return x.id !== id; }); shop.recipes.push({ id: id, guests: guests || r.defaultGuests || r.baseGuests });
     saveShop(); Z.emit('change');
   };
   D.shopRemoveSource = function (s) {

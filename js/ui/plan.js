@@ -151,7 +151,7 @@
     s.body.querySelector('#aq').oninput = function (e) { q = e.target.value; s.body.querySelector('#al').innerHTML = list(); Z.img.paint(); };
     s.body.onclick = function (e) {
       var m = e.target.closest('[data-am]'); if (m) { mode = m.getAttribute('data-am'); s.body.querySelectorAll('[data-am]').forEach(function (x) { x.setAttribute('aria-pressed', x === m); }); s.body.querySelector('#al').innerHTML = list(); Z.img.paint(); return; }
-      var b = e.target.closest('[data-pick]'); if (b) { var id = b.getAttribute('data-pick'), r = D.byId(id); D.planAdd(day, id, r.baseGuests); s.close(); Z.haptic(10); Z.toast('«' + r.title + '» в плане'); return; }
+      var b = e.target.closest('[data-pick]'); if (b) { var id = b.getAttribute('data-pick'), r = D.byId(id); D.planAdd(day, id, r.defaultGuests || r.baseGuests); s.close(); Z.haptic(10); Z.toast('«' + r.title + '» в плане'); return; }
       if (e.target.closest('[data-gen]')) { s.close(); Z.gen.recipe({ day: day }); }
     };
   }

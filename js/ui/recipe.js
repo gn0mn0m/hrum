@@ -3,7 +3,7 @@
   'use strict';
   var Z = window.Z, D = Z.data, E = Z.esc;
   function gKey(id) { return 'kuking:g5:' + id; }
-  Z.portions = function (r) { return Z.ls.get(gKey(r.id), 0) || r.baseGuests || 2; };
+  Z.portions = function (r) { return Z.ls.get(gKey(r.id), 0) || r.defaultGuests || r.baseGuests || 2; };
 
   function render(id) {
     var r = D.byId(id);
