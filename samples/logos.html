@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хрум — 3 лого</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik+Mono+One&family=Unbounded:wght@900&family=Golos+Text:wght@500&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#120b07;font-family:'Golos Text',sans-serif;color:#FFF1DF}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:20px;max-width:1240px;margin:auto}
+.card{border-radius:28px;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:28px;position:relative;overflow:hidden}
+.tag{position:absolute;left:22px;top:18px;font-size:14px;opacity:.8}
+.cap{position:absolute;left:22px;right:22px;bottom:18px;font-size:14px;line-height:1.4;opacity:.85}
+/* A — откушенное слово */
+.a{background:#F2A93B;color:#1C120C}
+.a .w{font-family:'Dela Gothic One';font-size:112px;line-height:.9;letter-spacing:-2px;position:relative}
+.a .w span{display:inline-block}
+.a svg{position:absolute;right:-30px;top:-34px}
+.a .icon{width:120px;height:120px;border-radius:32px;background:#1C120C;display:grid;place-items:center;font-family:'Dela Gothic One';font-size:84px;color:#F2A93B;position:relative;overflow:hidden}
+/* B — комикс-стикер */
+.b{background:#E8452C;color:#1C120C}
+.b .burst{width:300px;height:300px;position:relative;display:grid;place-items:center;transform:rotate(-8deg)}
+.b .burst svg{position:absolute;inset:0}
+.b .burst b{position:relative;font-family:'Rubik Mono One';font-size:58px;color:#FFF1DF;-webkit-text-stroke:3px #1C120C;paint-order:stroke fill;text-shadow:5px 6px 0 #1C120C;letter-spacing:-1px}
+/* C — знак укуса */
+.c{background:#1C120C}
+.c .mark{display:flex;align-items:center;gap:18px}
+.c .mark b{font-family:'Unbounded';font-weight:900;font-size:64px;letter-spacing:-3px;color:#FFF1DF}
+</style></head><body>
+<div class="row">
+
+<div class="card a"><span class="tag">A · Откушенное слово</span>
+<div class="w"><span>хрум</span>
+<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 0c8 10 22 6 26 18 10 0 18 12 14 22 12 6 10 20 20 26v54H0V0z" fill="none"/><circle cx="92" cy="44" r="34" fill="#F2A93B"/><circle cx="58" cy="22" r="5" fill="#1C120C"/><circle cx="44" cy="40" r="3.5" fill="#1C120C"/><circle cx="66" cy="6" r="3" fill="#1C120C"/></svg>
+</div>
+<div class="icon">х<svg width="120" height="120" viewBox="0 0 120 120" style="position:absolute;inset:0" aria-hidden="true"><path d="M96 -6a30 30 0 0 0 0 0M120 34 C104 38 96 30 98 16 C84 18 78 6 82 -4 L130 -4 L130 40Z" fill="#F2A93B"/><path d="M120 34 C104 38 96 30 98 16 C84 18 78 6 82 -4" fill="none" stroke="#F2A93B" stroke-width="0"/></svg></div>
+<p class="cap">Плотная, жирная надпись Dela Gothic One с выкусанным краем — как кусок хлеба. Иконка — «х» с откусанным углом. Серьёзно и вкусно.</p></div>
+
+<div class="card b"><span class="tag">B · Комикс-стикер</span>
+<div class="burst"><svg viewBox="0 0 300 300" aria-hidden="true"><polygon points="150,8 176,72 238,34 222,104 292,112 234,152 286,204 214,206 226,276 168,236 150,294 128,236 70,274 82,204 12,200 64,152 8,110 78,104 62,34 124,72" fill="#1C120C" transform="translate(6 8)"/><polygon points="150,8 176,72 238,34 222,104 292,112 234,152 286,204 214,206 226,276 168,236 150,294 128,236 70,274 82,204 12,200 64,152 8,110 78,104 62,34 124,72" fill="#F2A93B" stroke="#1C120C" stroke-width="5"/></svg><b>ХРУМ!</b></div>
+<p class="cap">Звук как в комиксе: взрыв-стикер и Rubik Mono One с жирной обводкой. Самый «рофл», как Duolingo: живёт в пушах и на заставке.</p></div>
+
+<div class="card c"><span class="tag">C · Знак укуса</span>
+<div class="mark"><svg width="110" height="110" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="bt"><rect width="100" height="100" fill="#fff"/><path d="M100 18 l-9 6 3 10 -10 3 1 11 -11 1 -2 11 -10 -2 -5 9 -8 -6 L40 100 H100Z" fill="#000" transform="translate(4 -40)"/></mask></defs><circle cx="50" cy="50" r="46" fill="#F2A93B" mask="url(#bt)"/><circle cx="34" cy="44" r="5" fill="#B86A1A"/><circle cx="48" cy="66" r="5" fill="#B86A1A"/><circle cx="26" cy="64" r="4" fill="#B86A1A"/></svg><b>хрум</b></div>
+<p class="cap">Геометрия: кружок с зубчатым следом укуса + широкий Unbounded Black. Строго, современно, хорошо смотрится мелко — на иконке и в табах.</p></div>
+
+</div></body></html>

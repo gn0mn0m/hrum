@@ -1,5 +1,5 @@
 /* Service worker «Хрум»: офлайн и обновления. Версия кэша = хэш файлов сборки. */
-var CACHE = 'kuking-f944ebe19a';
+var CACHE = 'kuking-2421212c35';
 var ASSETS = [
 "./",
 "brand/index.html",
@@ -45,7 +45,9 @@ var ASSETS = [
 "js/ui/recipe.js",
 "js/ui/settings.js",
 "js/ui/today.js",
-"manifest.webmanifest"
+"manifest.webmanifest",
+"samples/index.html",
+"samples/logos.html"
 ];
 var IMGS = 'zharko-img'; // как и шрифты — activate не чистит
 var FONTS = 'zharko-fonts'; // не начинается с kuking- — activate его не чистит
