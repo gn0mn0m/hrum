@@ -5,9 +5,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#120b07;font-family:'Golos Text',sans-serif;color:#FFF1DF}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:20px;max-width:1240px;margin:auto}
-.card{border-radius:28px;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:28px;position:relative;overflow:hidden}
+.card{border-radius:28px;min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:22px;padding:56px 28px 24px;position:relative;overflow:hidden}
 .tag{position:absolute;left:22px;top:18px;font-size:14px;opacity:.8}
-.cap{position:absolute;left:22px;right:22px;bottom:18px;font-size:14px;line-height:1.4;opacity:.85}
+.cap{margin:0;font-size:14px;line-height:1.4;opacity:.85;align-self:stretch}
 /* A — откушенное слово */
 .a{background:#F2A93B;color:#1C120C}
 .a .w{font-family:'Dela Gothic One';font-size:112px;line-height:.9;letter-spacing:-2px;position:relative}
@@ -27,17 +27,17 @@
 <div class="row">
 
 <div class="card a"><span class="tag">A · Откушенное слово</span>
-<svg width="370" height="150" viewBox="0 0 370 150" role="img" aria-label="хрум"><defs><mask id="ma"><rect width="360" height="150" fill="#fff"/><circle cx="336" cy="44" r="19" fill="#000"/><circle cx="314" cy="36" r="14" fill="#000"/><circle cx="338" cy="68" r="13" fill="#000"/></mask></defs>
+<svg width="370" height="150" viewBox="0 0 370 150" role="img" aria-label="хрум"><defs><mask id="ma"><rect width="370" height="150" fill="#fff"/><circle cx="334" cy="50" r="24" fill="#000"/><circle cx="306" cy="44" r="14" fill="#000"/><circle cx="338" cy="80" r="15" fill="#000"/></mask></defs>
 <text x="0" y="118" font-family="Dela Gothic One" font-size="118" letter-spacing="-4" fill="#1C120C" mask="url(#ma)">хрум</text>
 <circle cx="352" cy="28" r="5" fill="#1C120C"/><circle cx="362" cy="46" r="3.5" fill="#1C120C"/><circle cx="300" cy="22" r="3" fill="#1C120C"/></svg>
 <svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Иконка"><defs><mask id="mai"><rect width="132" height="132" fill="#fff"/><circle cx="124" cy="22" r="20" fill="#000"/><circle cx="104" cy="6" r="17" fill="#000"/><circle cx="132" cy="46" r="16" fill="#000"/></mask></defs><rect width="132" height="132" rx="36" fill="#1C120C" mask="url(#mai)"/><text x="66" y="96" text-anchor="middle" font-family="Dela Gothic One" font-size="92" fill="#F2A93B">х</text><circle cx="92" cy="12" r="4" fill="#1C120C"/></svg>
 <p class="cap">Жирная Dela Gothic One, у «м» реально откушен край — как от гренки. Иконка — тёмная плитка с золотой «х» и тем же укусом. Серьёзно, вкусно, узнаётся.</p></div>
 
-<div class="card b"><span class="tag">B · Комикс-стикер</span>
+<div class="card b"><span class="tag">B · Комикс-стикер</span><i></i>
 <div class="burst"><svg viewBox="0 0 300 300" aria-hidden="true"><polygon points="150,8 176,72 238,34 222,104 292,112 234,152 286,204 214,206 226,276 168,236 150,294 128,236 70,274 82,204 12,200 64,152 8,110 78,104 62,34 124,72" fill="#1C120C" transform="translate(6 8)"/><polygon points="150,8 176,72 238,34 222,104 292,112 234,152 286,204 214,206 226,276 168,236 150,294 128,236 70,274 82,204 12,200 64,152 8,110 78,104 62,34 124,72" fill="#F2A93B" stroke="#1C120C" stroke-width="5"/></svg><b>ХРУМ!</b></div>
 <p class="cap">Звук как в комиксе: взрыв-стикер и Rubik Mono One с жирной обводкой. Самый «рофл», как Duolingo: живёт в пушах и на заставке.</p></div>
 
-<div class="card c"><span class="tag">C · Знак укуса</span>
+<div class="card c"><span class="tag">C · Знак укуса</span><i></i>
 <div class="mark"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Знак"><defs><mask id="mc"><rect width="120" height="120" fill="#fff"/><circle cx="104" cy="22" r="17" fill="#000"/><circle cx="84" cy="12" r="15" fill="#000"/><circle cx="112" cy="44" r="15" fill="#000"/><circle cx="96" cy="34" r="12" fill="#000"/></mask></defs><circle cx="60" cy="62" r="54" fill="#F2A93B" mask="url(#mc)"/><circle cx="60" cy="62" r="42" fill="none" stroke="#D98E2B" stroke-width="3" stroke-dasharray="2 9" mask="url(#mc)"/><circle cx="40" cy="56" r="6" fill="#9C5514"/><circle cx="62" cy="84" r="6" fill="#9C5514"/><circle cx="34" cy="82" r="4.5" fill="#9C5514"/><circle cx="70" cy="44" r="4" fill="#9C5514"/><circle cx="112" cy="8" r="4" fill="#F2A93B"/><circle cx="118" cy="68" r="3" fill="#F2A93B"/></svg><b>хрум</b></div>
 <p class="cap">Печенька с зубчатым следом укуса и крошками + Unbounded Black. Строго и современно, хорошо читается мелко: на иконке, в табах, в пушах.</p></div>
 
