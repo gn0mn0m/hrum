@@ -14,13 +14,12 @@
     return '<details class="grp-d"><summary>' + Z.icon('pan', 'ico-s') + 'Посуда и техника · ' + kit.length + '</summary><p class="small muted">Отметь, что есть дома. Шеф берёт только отмеченное: есть аэрогриль — может предложить его вместо духовки.</p>' +
       D.KITG.concat(mine.length ? [['Своё', mine]] : []).map(function (g) { return '<p class="grp">' + g[0] + '</p><div class="chips" style="margin:6px 0 0;padding:0;flex-wrap:wrap">' + g[1].map(chip).join('') + '</div>'; }).join('') +
       '<div class="row" style="margin-top:8px;gap:8px"><input id="kitn" class="inp grow" maxlength="40" placeholder="Добавить: вок, мультиварка, гриль…"><button type="button" class="btn btn-soft" data-kitadd>Добавить</button></div>' +
-      '</details><details class="grp-d"' + (p.goal || p.sport || p.skill ? ' open' : '') + '><summary>' + Z.icon('target', 'ico-s') + 'Тело, цель и спорт' + (p.goal ? ' · ' + ({ cut: 'снизить вес', keep: 'держать форму', bulk: 'набор массы', tasty: 'просто вкусно' })[p.goal] : '') + '</summary><p class="small muted">Всё необязательно. Пол, возраст, рост, вес, норма и питание хранятся только в этом телефоне.</p>' +
+      '</details><details class="grp-d"' + (p.goal || p.sport ? ' open' : '') + '><summary>' + Z.icon('target', 'ico-s') + 'Тело, цель и спорт' + (p.goal ? ' · ' + ({ cut: 'снизить вес', keep: 'держать форму', bulk: 'набор массы', tasty: 'просто вкусно' })[p.goal] : '') + '</summary><p class="small muted">Всё необязательно. Пол, возраст, рост, вес, норма и питание хранятся только в этом телефоне.</p>' +
       '<div class="fld"><label>Пол</label>' + chipRow('data-sex', [['m', 'Мужчина'], ['f', 'Женщина']], p.sex) + '</div>' +
       '<div class="grid4"><div class="fld"><label for="pa">Возраст</label>' + num('pa', p.age, 'лет') + '</div><div class="fld"><label for="ph">Рост</label>' + num('ph', p.height, 'см') + '</div><div class="fld"><label for="pw">Вес</label>' + num('pw', p.weight, 'кг') + '</div></div>' +
       '<div class="fld"><label>Питание</label><div class="chips" style="margin:0;padding:0;flex-wrap:wrap">' + D.DIET.map(function (d) { return '<button type="button" class="chip" data-diet="' + d[0] + '" aria-pressed="' + ((p.diet || []).indexOf(d[0]) >= 0) + '">' + d[1] + '</button>'; }).join('') + '</div><p class="small muted" style="margin-top:6px">Отмеченное нейросеть строго соблюдает, а на подходящих рецептах появляется метка.</p></div>' +
       '<div class="fld"><label>Цель</label>' + chipRow('data-goal', [['cut', 'Снизить вес'], ['keep', 'Держать форму'], ['bulk', 'Набор массы'], ['tasty', 'Просто вкусно']], p.goal) + '</div>' +
       '<div class="fld"><label>Приёмов пищи в день</label>' + chipRow('data-meals', [['2', '2'], ['3', '3'], ['4', '4'], ['5', '5+']], String(p.meals || '')) + '</div>' +
-      '<div class="fld"><label>Опыт у плиты</label>' + chipRow('data-skill', [['new', 'Только начинаю'], ['ok', 'Готовлю иногда'], ['pro', 'Уверенно']], p.skill) + '</div>' +
       '<div class="fld"><label>Спорт</label>' + chipRow('data-sport', [['none', 'Нет'], ['light', '1–2 раза в неделю'], ['mid', '3–4 раза'], ['hard', '5+ и силовые']], p.sport) + '</div>' +
       '<div class="fld"><label>Своя норма КБЖУ на один приём пищи</label><div class="grid4">' + num('pk', p.kcal, 'ккал') + num('pp', p.prot, 'белок г') + num('pf', p.fat, 'жиры г') + num('pc', p.carb, 'углев. г') + '</div></div>' +
       '<button type="button" class="btn btn-soft btn-wide" data-psave style="margin-top:12px">Сохранить профиль</button></details>';
@@ -92,7 +91,7 @@
       if (e.target.closest('[data-pon]')) { var bb = e.target.closest('[data-pon]'); bb.disabled = true; bb.innerHTML = '<span class="spin"></span>'; Z.social.enablePush().then(function () { s.set(body()); Z.toast('Уведомления включены'); }, function (x) { bb.disabled = false; bb.textContent = 'Включить уведомления'; var er = s.body.querySelector('#perr'); er.hidden = false; er.textContent = x.message; }); return; }
       if ((b = e.target.closest('[data-kit]'))) { var k = b.getAttribute('data-kit'), kit = (D.profile().kit || []).slice(), i = kit.indexOf(k); if (i >= 0) kit.splice(i, 1); else kit.push(k); D.setProfile({ kit: kit }); b.setAttribute('aria-pressed', i < 0); return; }
       if (e.target.closest('[data-kitadd]')) { var n = s.body.querySelector('#kitn'), nv = n.value.trim().slice(0, 40); if (!nv) return; var kit2 = (D.profile().kit || []).slice(); if (kit2.indexOf(nv) < 0) kit2.push(nv); D.setProfile(Object.assign(readProf(s), { kit: kit2 })); var y = s.body.scrollTop; s.set(body()); s.body.scrollTop = y; return; }
-      if ((b = e.target.closest('[data-sex], [data-goal], [data-sport], [data-skill], [data-meals]'))) { var key = b.hasAttribute('data-sex') ? 'sex' : b.hasAttribute('data-goal') ? 'goal' : b.hasAttribute('data-skill') ? 'skill' : b.hasAttribute('data-meals') ? 'meals' : 'sport', val = b.getAttribute('data-' + key), cur = D.profile()[key] === val ? null : val, o = {}; o[key] = cur; D.setProfile(o); s.body.querySelectorAll('[data-' + key + ']').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-' + key) === cur); }); return; }
+      if ((b = e.target.closest('[data-sex], [data-goal], [data-sport], [data-meals]'))) { var key = b.hasAttribute('data-sex') ? 'sex' : b.hasAttribute('data-goal') ? 'goal' : b.hasAttribute('data-skill') ? 'skill' : b.hasAttribute('data-meals') ? 'meals' : 'sport', val = b.getAttribute('data-' + key), cur = D.profile()[key] === val ? null : val, o = {}; o[key] = cur; D.setProfile(o); s.body.querySelectorAll('[data-' + key + ']').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-' + key) === cur); }); return; }
       if ((b = e.target.closest('[data-diet]'))) { var dk = b.getAttribute('data-diet'), dl = (D.profile().diet || []).slice(), di = dl.indexOf(dk); if (di >= 0) dl.splice(di, 1); else dl.push(dk); D.setProfile({ diet: dl }); b.setAttribute('aria-pressed', di < 0); return; }
       if ((b = e.target.closest('[data-dshow]'))) { var sk = b.getAttribute('data-dshow'), sl = (D.profile().dietShow || D.profile().diet || []).slice(), si = sl.indexOf(sk); if (si >= 0) sl.splice(si, 1); else sl.push(sk); D.setProfile({ dietShow: sl }); b.setAttribute('aria-pressed', si < 0); return; }
       if (e.target.closest('[data-psave]')) { D.setProfile(readProf(s)); Z.toast('Профиль сохранён'); return; }
@@ -130,7 +129,7 @@
     if ((!force && Z.ls.get('kuking:onb2', false)) || document.querySelector('.onb-sheet') || document.querySelector('#lf')) return;
     Z.ls.set('kuking:onb2', Date.now());
     var step = 0, KITQ = [['Духовка', 'flame'], ['Мультиварка', 'soup'], ['Аэрогриль', 'flame'], ['Блендер', 'bolt'], ['Вок', 'pan'], ['Су-вид', 'clock'], ['Кухонные весы', 'scale']];
-    var FEAT = [['book', '290 рецептов', 'классика мира, проверенная шефом-ревизором'], ['target', 'КБЖУ под тебя', 'порция пересчитывается под твою цель'], ['cal', 'План и покупки', 'неделя в пару тапов, список по отделам'],
+    var FEAT = [['book', 'Авторские рецепты', 'придуманы ИИ-шефом и проверены'], ['target', 'КБЖУ под тебя', 'порция пересчитывается под твою цель'], ['cal', 'План и покупки', 'неделя в пару тапов, список по отделам'],
       ['box', 'Кладовка', 'знаю, что дома, и не дам продуктам пропасть'], ['chip', 'Шеф-нейросеть', 'напишет рецепт под любое «хочу»'], ['guide', 'Гайды', 'как резать лук и понять, что мясо готово'], ['bell', 'Пинки', 'напомню, когда пора к плите']];
     function body() { var g = D.profile().goal; return g === 'cut' || g === 'keep' || g === 'bulk'; }
     var STEPS = [
@@ -142,7 +141,6 @@
       { id: 'meals', later: true, e: 'pan', t: 'Сколько раз в день ешь?', s: 'По этому делю норму на приёмы пищи и считаю, сколько готовить.', key: 'meals', opts: [['2', '2 раза — завтрак и ужин'], ['3', '3 раза — классика'], ['4', '4 раза — с перекусом'], ['5', '5+ — дробно, как спортсмен']] },
       { id: 'taste', later: true, e: 'heart', t: 'Что любишь, а что терпеть не можешь?', s: 'Тапни варианты или впиши своё. Что отметишь в «Не класть», я в рецепты не положу никогда. Причину писать не нужно.', taste: true },
       { id: 'diet', later: true, e: 'leaf', t: 'Есть ограничения?', s: 'Отметь, если нужно — буду строго соблюдать. Нет — жми «Дальше».', multi: 'diet' },
-      { id: 'skill', later: true, e: 'knife', t: 'Как ты с плитой?', s: 'Новичкам распишу каждое движение, профи — без занудства.', key: 'skill', opts: [['new', 'Только начинаю'], ['ok', 'Готовлю иногда'], ['pro', 'Уверенно, удиви меня']] },
       { id: 'kit', later: true, e: 'pan', t: 'Что есть на кухне?', s: 'Сковороды и кастрюли считаю по умолчанию. Отметь технику — буду её использовать.', kit: true },
       { id: 'push', later: true, e: 'bell', t: 'Включи пинки. Серьёзно.', s: 'Без них Хрум — просто книжка, которую ты забудешь через неделю. С ними: «через 30 минут начинаем», «завтра закупка — вот список», «мясо в холодильник на разморозку» и лёгкий пинок, если давно не готовил. Не чаще раза в день, без спама и рекламы — слово шефа.', push: true },
       { id: 'fin', e: 'cal', t: 'Твоя неделя готова', s: 'Обед и ужин на 7 дней из проверенной книги, порции под тебя. Не нравится блюдо — заменишь в плане.', final: true }
@@ -155,7 +153,7 @@
       if (!L.length) L = D.all().filter(function (r) { var d = D.diet(r); return r.lib && !r.drink && (r.kind || 'main') === 'main' && diet.every(function (y) { return d[y]; }); }).map(function (r, i) { return [i + 40, r]; });
       /* хиты в порядке «кто кого вкуснее» + поправка на цель: худеешь — полегче, набираешь — побольше белка, новичку — попроще */
       return L.map(function (x) { var r = x[1], k = D.kcal(r) || {}, sc = 60 - x[0];
-        if (p.goal === 'cut') sc -= (k.kcal || 800) / 40; if (p.goal === 'bulk') sc += (k.p || 0) / 4; if (p.skill === 'new' && D.level(r) === 1) sc += 6; if ((p.kit || []).indexOf('Аэрогриль') >= 0 && /курин|бедр|окороч/i.test(r.title)) sc += 2;
+        if (p.goal === 'cut') sc -= (k.kcal || 800) / 40; if (p.goal === 'bulk') sc += (k.p || 0) / 4; if ((p.kit || []).indexOf('Аэрогриль') >= 0 && /курин|бедр|окороч/i.test(r.title)) sc += 2;
         return [sc + D.pref(r) * 0.3, r]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3).map(function (x) { return x[1]; });
     }
     function num(id, v, ph) { return '<input id="' + id + '" class="inp" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="' + (v || '') + '" placeholder="' + ph + '">'; }
@@ -232,6 +230,5 @@
     };
   }
   Z.onboard = onboard;
-  var onbT = null; Z.on('change', function () { clearTimeout(onbT); onbT = setTimeout(onboard, 1500); });
-  setTimeout(onboard, 3000);
+  /* автозапуск анкеты выключен, пока книга маленькая: «неделя из книги» из 1–2 рецептов не собирается. Анкета — в настройках. */
 })();

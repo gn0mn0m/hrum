@@ -161,7 +161,14 @@
     hideBoot();
     D.pull().then(function () { if (Z.social) Z.social.load(); });
   }
-  function hideBoot() { var b = document.getElementById('boot'); if (b && !b.classList.contains('out')) { b.classList.add('out'); setTimeout(function () { b.remove(); }, 320); } }
+  /* заставка «хрум»: при первом открытии за сессию доигрывает анимацию (≈3 с, тап — пропустить), дальше прячется сразу */
+  function hideBoot() {
+    var b = document.getElementById('boot'); if (!b || b.classList.contains('out')) return;
+    var left = b.classList.contains('quick') ? 0 : Math.max(0, 3000 - (Date.now() - (window.__boot0 || 0)));
+    function out() { if (b.classList.contains('out')) return; b.classList.add('out'); setTimeout(function () { b.remove(); }, 420); }
+    if (!left) return out();
+    b.addEventListener('click', out); setTimeout(out, left);
+  }
 
   /* ---------- обновления: новая версия ставится сама, когда человек не готовит ---------- */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {

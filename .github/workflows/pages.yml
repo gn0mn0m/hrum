@@ -23,8 +23,7 @@ jobs:
       - name: Собрать сайт (без серверных папок)
         run: |
           mkdir _site
-          cp -r index.html manifest.webmanifest sw.js css js icons lib brand samples _site/
-          python3 deploy/scripts/fetch_fonts.py _site/fonts || echo "шрифты не скачались — будут системные"
+          cp -r index.html manifest.webmanifest sw.js css js fonts icons lib brand samples _site/
           mkdir -p _site/samples/fonts && cd _site/samples/fonts
           for f in dela-gothic-one/files/dela-gothic-one-cyrillic-400-normal dela-gothic-one/files/dela-gothic-one-latin-400-normal rubik-mono-one/files/rubik-mono-one-cyrillic-400-normal rubik-mono-one/files/rubik-mono-one-latin-400-normal unbounded/files/unbounded-cyrillic-900-normal unbounded/files/unbounded-latin-900-normal unbounded/files/unbounded-cyrillic-600-normal unbounded/files/unbounded-latin-600-normal; do curl -fsSL -o "$(basename $f).woff2" "https://cdn.jsdelivr.net/npm/@fontsource/$f.woff2" || echo "нет $f"; done
           ls; cd - >/dev/null

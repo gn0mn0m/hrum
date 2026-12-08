@@ -1,16 +1,22 @@
 /* Service worker «Хрум»: офлайн и обновления. Версия кэша = хэш файлов сборки. */
-var CACHE = 'kuking-e8693374f5';
+var CACHE = 'kuking-4bf3e92c62';
 var ASSETS = [
 "./",
-"brand/index.html",
 "css/app.css",
 "css/fonts.css",
+"fonts/dela-gothic-one-cyrillic-400-normal.woff2",
+"fonts/dela-gothic-one-latin-400-normal.woff2",
+"fonts/golos-text-cyrillic-wght-normal.woff2",
+"fonts/golos-text-latin-wght-normal.woff2",
+"fonts/unbounded-cyrillic-700-normal.woff2",
+"fonts/unbounded-cyrillic-900-normal.woff2",
+"fonts/unbounded-latin-700-normal.woff2",
+"fonts/unbounded-latin-900-normal.woff2",
 "icons/favicon-16.png",
 "icons/favicon-32.png",
 "icons/icon-180.png",
 "icons/icon-192.png",
 "icons/icon-512.png",
-"icons/icon.svg",
 "icons/maskable-512.png",
 "index.html",
 "js/app.js",
@@ -25,17 +31,7 @@ var ASSETS = [
 "js/lib/ai.js",
 "js/lib/config.js",
 "js/lib/store.js",
-"js/recipes/buckwheat-merchant.js",
-"js/recipes/chashushuli-pasta.js",
-"js/recipes/chicken-potato-tray.js",
 "js/recipes/romance-duo.js",
-"js/recipes/shawarma-bowl.js",
-"js/recipes/sichuan-beef.js",
-"js/recipes/smash-night.js",
-"js/recipes/stroganoff.js",
-"js/recipes/taco-night.js",
-"js/recipes/teriyaki-chicken.js",
-"js/recipes/tikka-masala.js",
 "js/social.js",
 "js/theme0.js",
 "js/ui/book.js",
@@ -45,11 +41,7 @@ var ASSETS = [
 "js/ui/recipe.js",
 "js/ui/settings.js",
 "js/ui/today.js",
-"manifest.webmanifest",
-"samples/fonts.css",
-"samples/index.html",
-"samples/logos.html",
-"samples/splash.html"
+"manifest.webmanifest"
 ];
 var IMGS = 'zharko-img'; // как и шрифты — activate не чистит
 var FONTS = 'zharko-fonts'; // не начинается с kuking- — activate его не чистит

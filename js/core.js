@@ -169,7 +169,7 @@
       var go = function () {
         root.setAttribute('data-theme', dark ? 'dark' : 'light');
         if (t.accent && t.accent !== 'saffron') root.setAttribute('data-accent', t.accent); else root.removeAttribute('data-accent');
-        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(root).getPropertyValue('--bg').trim() || (dark ? '#221914' : '#FBF5EC');
+        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(root).getPropertyValue('--bg').trim() || (dark ? '#1C120C' : '#FFF1DF');
       };
       if (!animate) return go();
       if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.startViewTransition(go); return; }

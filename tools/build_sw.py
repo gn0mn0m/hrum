@@ -2,8 +2,8 @@
 Версия кэша = хэш всех файлов, поэтому телефоны сами подтянут обновление."""
 import os, hashlib, json
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# deploy/ — серверный комплект, fonts/ — только на сервере (воркер кэширует шрифты при первом запросе)
-skip_dirs = ('.git', 'tools', 'supabase', '.github', 'deploy', 'fonts')
+# deploy/ — служебное, samples/ и brand/ — витрины, приложению не нужны
+skip_dirs = ('.git', 'tools', 'supabase', '.github', 'deploy', 'samples', 'brand')
 files = []
 for d, dirs, fs in os.walk(root):
     dirs[:] = [x for x in dirs if x not in skip_dirs and not (d == root and x == 'lib')]  # lib/ в корне — «Кулинарная книга», грузится по запросу

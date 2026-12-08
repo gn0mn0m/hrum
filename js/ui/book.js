@@ -52,7 +52,6 @@
     ['salad', 'Салаты', function (r) { return r.kind === 'salad'; }],
     ['dessert', 'Сладкое', function (r) { return r.kind === 'dessert'; }],
     /* сложность — последним: с пошаговыми инструкциями любой рецепт по силам */
-    ['easy', 'Просто', function (r) { return D.level(r) === 1; }], ['hard', 'Для смелых', function (r) { return D.level(r) === 3; }],
     ['d-veg', 'Без мяса', function (r) { return D.diet(r).veg; }], ['d-vegan', 'Веганское', function (r) { return D.diet(r).vegan; }],
     ['d-gf', 'Без глютена', function (r) { return D.diet(r).gf; }], ['d-lf', 'Без лактозы', function (r) { return D.diet(r).lf; }],
     ['two', 'Романтика', function (r) { return D.mode(r) === 'two' && !r.drink; }],
@@ -104,11 +103,11 @@
     var d = D.diet(r);
     return '<a class="card' + (v ? '' : ' card-new') + (tint ? ' card-tint' : '') + '" style="' + (tint ? '--tint:' + D.color(r) : '') + '" href="#/r/' + encodeURIComponent(r.id) + '"><div class="card-ph">' + img + badge + heart + info + (t ? '<span class="ph-day">' + t + '</span>' : '') + '</div>' +
       '<div style="padding:10px 12px 12px"><p class="card-t">' + E(r.title) + '</p>' + (d.vegan && D.dietShown('vegan') ? '<span class="card-diet">веган</span>' : d.veg && D.dietShown('veg') ? '<span class="card-diet">вегетарианское</span>' : d.gf && D.dietShown('gf') ? '<span class="card-diet">без глютена</span>' : d.lf && D.dietShown('lf') ? '<span class="card-diet">без лактозы</span>' : '') +
-      '<p class="card-meta">' + (r.drink ? (r.abv ? '≈ ' + r.abv + '% об.' : 'без алкоголя') : meMeta(r) || ((D.kcal(r) || {}).kcal ? D.kcal(r).kcal + ' ккал' : '') + ((D.kcal(r) || {}).p ? ' · Б ' + D.kcal(r).p + ' г' : '')) + '</p>' + (r.drink ? '' : '<p class="card-lvl">' + D.LEVEL[D.level(r)] + '</p>') + '</div></a>';
+      '<p class="card-meta">' + (r.drink ? (r.abv ? '≈ ' + r.abv + '% об.' : 'без алкоголя') : meMeta(r) || ((D.kcal(r) || {}).kcal ? D.kcal(r).kcal + ' ккал' : '') + ((D.kcal(r) || {}).p ? ' · Б ' + D.kcal(r).p + ' г' : '')) + '</p>' + '</div></a>';
   }
   /* на экране — только самое нужное: остальное есть в журнале и поиске */
   var CHIPI = { two: 'heart', fav: 'heart', mine: 'spark', quick: 'bolt', protein: 'dumbbell', light: 'leaf', main: 'pan', soup: 'soup', breakfast: 'egg', salad: 'salad', dessert: 'cake', easy: 'smile', 'd-veg': 'leaf' };
-  var CHIPS = ['all', 'fav', 'mine', 'two', 'easy', 'quick', 'protein', 'light', 'main', 'soup', 'breakfast', 'salad', 'dessert', 'd-veg'];
+  var CHIPS = ['all', 'fav', 'mine', 'two', 'quick', 'protein', 'light', 'main', 'soup', 'breakfast', 'salad', 'dessert', 'd-veg'];
   function chipsHTML() {
     if (st.tab === 'me') return '';
     var P = pool(), g = D.profile().goal;
@@ -159,7 +158,7 @@
       var seen = {};
       var mine = D.rank(other.filter(function (r) { return !r.lib; })), favs = other.filter(function (r) { return D.isFav(r.id); });
       h += rail('fav', 'Сохранённое', favs, 1) + rail('mine', 'Твои рецепты', mine, 1) ; /* журнал подборок убран: на главной только ленты под цель */
-      var g = D.profile().goal, RAILS = ['quick', g === 'cut' ? 'light' : 'protein', 'easy'];
+      var g = D.profile().goal, RAILS = ['quick', g === 'cut' ? 'light' : 'protein'];
       CATS.filter(function (c) { return RAILS.indexOf(c[0]) >= 0; }).forEach(function (c) {
         var L = byPref.filter(c[2]), head = L.filter(function (r) { return !seen[r.id]; }).slice(0, 3);
         head.forEach(function (r) { seen[r.id] = 1; });
@@ -179,7 +178,7 @@
     if (!items.length) return '<div class="empty"><p class="d3">Под твои ответы в книге ничего не нашлось</p><p>Ослабь «не люблю» в настройках или попроси нейросеть написать рецепт.</p><button type="button" class="btn btn-soft" data-gear>Настройки</button></div>';
     if (!p.kcal) {
       h += '<div class="fy-card"><p style="font-weight:600">Посчитаю, сколько тебе есть</p><p class="small muted">Укажи рост, вес и цель — буду подсказывать, чем добрать белок и углеводы, и подбирать порции.</p><button type="button" class="btn btn-brand btn-s" data-gear style="margin-top:10px">Заполнить</button></div>';
-      return '<div style="margin-top:8px">' + h + plainRail('Тебе понравится', byPref) + plainRail('Просто и быстро', byPref.filter(function (r) { return D.level(r) === 1; })) + '</div>';
+      return '<div style="margin-top:8px">' + h + plainRail('Тебе понравится', byPref) + '</div>';
     }
     var day = Z.today(), ids = D.dayIds(day), eat = { kcal: 0, p: 0, c: 0 };
     ids.forEach(function (id) { var r = D.byId(id); if (!r || r.drink) return; var x = me(r); eat.kcal += x.kcal; eat.p += x.p; eat.c += x.c; });
@@ -193,7 +192,7 @@
     var protL = fitK.slice().sort(function (a, b) { return me(b).p / Math.max(1, me(b).kcal) - me(a).p / Math.max(1, me(a).kcal); });
     var carbL = fitK.slice().sort(function (a, b) { return me(b).c - me(a).c; });
     var first = gap.c > gap.p * 2 ? [['Добрать углеводы', carbL], ['Добрать белок', protL]] : [['Добрать белок', protL], ['Добрать углеводы', carbL]];
-    h += first.map(function (x) { return plainRail(x[0], x[1]); }).join('') + plainRail('Под твою цель', byPref.filter(function (r) { return ids.indexOf(r.id) < 0; })) + plainRail('Просто и быстро', byPref.filter(function (r) { return D.level(r) === 1; }));
+    h += first.map(function (x) { return plainRail(x[0], x[1]); }).join('') + plainRail('Под твою цель', byPref.filter(function (r) { return ids.indexOf(r.id) < 0; }));
     return '<div style="margin-top:8px">' + h + '</div>';
   }
   function mount(el) {

@@ -1,8 +1,9 @@
-/* Хрум 5 — журнал о еде. Белая бумага, узкий гротеск на заголовках, бордо, шафран, щавель.
+/* Хрум — весёлая кухня: сливочная бумага, Unbounded на заголовках, корочка и золотая корка.
    Все цвета — токены: тема и акцент меняются одной заменой атрибутов на <html>. */
 
 :root {
-  --f-display: 'Fira Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --f-display: 'Unbounded', 'Arial Black', sans-serif;
+  --f-logo: 'Dela Gothic One', 'Unbounded', sans-serif;
   --f-text: 'Golos Text', system-ui, -apple-system, sans-serif;
   --r-s: 4px; --r-m: 10px; --r-pill: 999px;
   --gut: 20px;
@@ -13,32 +14,32 @@
 
   /* Одна тёплая семья на акцент: заголовки (brand), кнопки (act), подложки (act-soft) и режим готовки (cook-bg) —
      оттенки одного цвета, поэтому ничего не спорит. Нейтральные — тёплая бумага, не серый. */
-  --bg: #FBF5EC; --paper: #FFFFFF; --sunk: #F2E8DA;
-  --ink: #221A14; --muted: #645A50; --faint: #94897D;
-  --line: #EADFCF; --line-2: #DCCDB8;
-  --ok: #4F7A3A; --ok-ink: #FFFFFF; --ok-soft: #E2ECDA;
-  --warn: #B3261E;
-  --cook-ink: #FBF3EA; --cook-muted: #DCCBBE; --cook-soft: rgba(251, 243, 234, .08); --cook-line: rgba(251, 243, 234, .45);
-  --shade: rgba(34, 26, 20, .45);
-  /* шафран (по умолчанию): паприка + шафран */
-  --brand: #8A3B12; --brand-ink: #FFF6EC;
-  --act: #E8772E; --act-ink: #1F120A; --act-soft: #FBE3CF;
-  --cook-bg: #2E1A0F;
+  --bg: #FFF1DF; --paper: #FFFAF3; --sunk: #F8E3C6;
+  --ink: #1C120C; --muted: #6B5646; --faint: #9C8676;
+  --line: #F0DCC2; --line-2: #E2C7A4;
+  --ok: #3F7A2A; --ok-ink: #FFFFFF; --ok-soft: #DDEBD3;
+  --warn: #C9341D;
+  --cook-ink: #FFF1DF; --cook-muted: #D9C4AE; --cook-soft: rgba(255, 241, 223, .08); --cook-line: rgba(255, 241, 223, .45);
+  --shade: rgba(28, 18, 12, .45);
+  /* «Хрум»: корочка + корка */
+  --brand: #8A4B1C; --brand-ink: #FFF1DF;
+  --act: #F2A93B; --act-ink: #1C120C; --act-soft: #FBE1B6;
+  --cook-bg: #1C120C;
   color-scheme: light;
 }
 :root[data-accent="beet"] { --brand: #7A1F35; --brand-ink: #FFF3F5; --act: #B0304F; --act-ink: #FFFFFF; --act-soft: #F5DDE3; --cook-bg: #33101A; }
 :root[data-accent="sorrel"] { --brand: #2F5A2B; --brand-ink: #F3FAEE; --act: #4E8A3E; --act-ink: #FFFFFF; --act-soft: #DDEBD5; --cook-bg: #16261A; }
 
 :root[data-theme="dark"] {
-  --bg: #221914; --paper: #2E231C; --sunk: #3A2C23;
-  --ink: #F4ECE2; --muted: #BDB0A2; --faint: #8F8377;
-  --line: #46372D; --line-2: #57463A;
+  --bg: #1C120C; --paper: #271A12; --sunk: #33231A;
+  --ink: #FFF1DF; --muted: #CDB8A3; --faint: #957F6C;
+  --line: #3D2C20; --line-2: #4E3A2C;
   --ok: #8FC27F; --ok-ink: #12210F; --ok-soft: #22301F;
-  --warn: #FF8A80;
+  --warn: #FF7A5C;
   --shade: rgba(0, 0, 0, .6);
-  --brand: #F2A66B; --brand-ink: #2A1305;
-  --act: #F28C3B; --act-ink: #1F120A; --act-soft: #3A2617;
-  --cook-bg: #241309;
+  --brand: #F2A93B; --brand-ink: #1C120C;
+  --act: #F2A93B; --act-ink: #1C120C; --act-soft: #3A2716;
+  --cook-bg: #140C07;
   color-scheme: dark;
 }
 :root[data-theme="dark"][data-accent="beet"] { --brand: #EE9AAC; --brand-ink: #2A0C12; --act: #E66E88; --act-ink: #2A0C12; --act-soft: #3A1E25; --cook-bg: #2A0B13; }
@@ -372,10 +373,33 @@ textarea.inp { padding: 12px 14px; min-height: 96px; resize: vertical; }
 .switch[aria-checked="true"] { background: var(--ok); }
 .switch[aria-checked="true"]::after { transform: translateX(20px); }
 
-/* заставка: только пока грузятся данные, без мигания */
-#boot { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; transition: opacity .3s; }
+/* заставка «хрум»: печенька, три укуса, крошки, откушенное слово (лого A) */
+#boot { position: fixed; inset: 0; z-index: 100; background: #1C120C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; overflow: hidden; transition: opacity .4s; }
 #boot.out { opacity: 0; pointer-events: none; }
-#boot b { font: 800 64px/1 var(--f-display); color: var(--brand); }
+#boot.quick * { animation-duration: .01s !important; animation-delay: 0s !important; }
+.bt-glow { position: absolute; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(242,169,59,.28), rgba(242,169,59,0) 65%); animation: bt-glow 2.6s ease-out both; }
+.bt-cookie { width: 170px; height: 170px; position: relative; animation: bt-drop .7s cubic-bezier(.3,1.6,.5,1) both; }
+.bt-chomp { width: 100%; height: 100%; animation: bt-chomp .3s ease-in-out .85s 3; }
+.bt-cookie svg, .bt-word { overflow: visible; }
+.bt-cookie svg { width: 100%; height: 100%; }
+.bt-bite { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: bt-bite .16s ease-out forwards; }
+.bt1 { animation-delay: .85s; } .bt2 { animation-delay: 1.15s; } .bt3 { animation-delay: 1.45s; }
+.bw1 { animation-delay: 2.3s; } .bw2 { animation-delay: 2.42s; } .bw3 { animation-delay: 2.54s; }
+.bt-crumb { opacity: 0; animation: bt-fly .7s ease-out forwards; }
+.c1 { --x: 46px; --y: -60px; animation-delay: .87s; } .c2 { --x: 70px; --y: -20px; animation-delay: 1.17s; } .c3 { --x: 56px; --y: 30px; animation-delay: 1.47s; } .c4 { --x: 24px; --y: -78px; animation-delay: 1.2s; } .c5 { --x: 82px; --y: 6px; animation-delay: 1.5s; }
+.w1 { --x: 30px; --y: -40px; animation-delay: 2.32s; } .w2 { --x: 44px; --y: 10px; animation-delay: 2.44s; } .w3 { --x: 6px; --y: -46px; animation-delay: 2.56s; }
+.bt-word { width: min(74vw, 300px); height: auto; }
+.bt-l { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; transform: translateY(40px) rotate(-8deg); animation: bt-pop .5s cubic-bezier(.3,1.7,.5,1) forwards; }
+.bt-l:nth-child(1) { animation-delay: 1.75s; } .bt-l:nth-child(2) { animation-delay: 1.85s; } .bt-l:nth-child(3) { animation-delay: 1.95s; } .bt-l:nth-child(4) { animation-delay: 2.05s; }
+.bt-tag { margin: 0; font: 700 15px/1.2 'Unbounded', var(--f-text); color: #F2A93B; opacity: 0; animation: bt-fade .5s ease 2.6s forwards; }
+@keyframes bt-drop { from { transform: translateY(-140px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bt-bite { to { transform: scale(1); } }
+@keyframes bt-fly { 0% { opacity: 1; transform: translate(0,0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(160deg); } }
+@keyframes bt-chomp { 50% { transform: scale(.94) rotate(-4deg); } }
+@keyframes bt-pop { to { opacity: 1; transform: none; } }
+@keyframes bt-fade { to { opacity: 1; } }
+@keyframes bt-glow { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #boot * { animation-duration: .01s !important; animation-delay: 0s !important; } }
 
 /* ---------- новые и проверенные: плашки на фото, секции книги, выбор блюда ---------- */
 .sec-h { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin: 22px 0 10px; }

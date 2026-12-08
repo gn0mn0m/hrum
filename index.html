@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Хрум</title>
 <meta name="description" content="Книга рецептов, план недели, покупки и готовка по шагам.">
-<meta name="theme-color" content="#FBF5EC">
+<meta name="theme-color" content="#FFF1DF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,12 +13,20 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="css/fonts.css?v=e8693374f5">
-<link rel="stylesheet" href="css/app.css?v=e8693374f5">
-<script src="js/theme0.js?v=e8693374f5"></script>
+<link rel="stylesheet" href="css/fonts.css?v=4bf3e92c62">
+<link rel="stylesheet" href="css/app.css?v=4bf3e92c62">
+<script src="js/theme0.js?v=4bf3e92c62"></script>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><b>хрум</b></div>
+<div id="boot" aria-hidden="true"><div class="bt-glow"></div>
+<div class="bt-cookie"><div class="bt-chomp"><svg viewBox="0 0 120 120"><defs><mask id="btm"><rect x="-20" y="-20" width="160" height="160" fill="#fff"/><circle class="bt-bite bt1" cx="104" cy="22" r="17" fill="#000"/><circle class="bt-bite bt2" cx="113" cy="45" r="15" fill="#000"/><circle class="bt-bite bt3" cx="84" cy="11" r="15" fill="#000"/></mask></defs>
+<g mask="url(#btm)"><circle cx="60" cy="62" r="54" fill="#F2A93B"/><circle cx="60" cy="62" r="42" fill="none" stroke="#D98E2B" stroke-width="3" stroke-dasharray="2 9"/><circle cx="40" cy="56" r="6" fill="#9C5514"/><circle cx="62" cy="84" r="6" fill="#9C5514"/><circle cx="34" cy="82" r="4.5" fill="#9C5514"/><circle cx="70" cy="44" r="4" fill="#9C5514"/><circle cx="88" cy="70" r="4" fill="#9C5514"/></g>
+<circle class="bt-crumb c1" cx="100" cy="24" r="4" fill="#F2A93B"/><circle class="bt-crumb c4" cx="96" cy="20" r="3" fill="#F2A93B"/><circle class="bt-crumb c2" cx="108" cy="44" r="4.5" fill="#F2A93B"/><circle class="bt-crumb c5" cx="110" cy="48" r="3" fill="#D98E2B"/><circle class="bt-crumb c3" cx="86" cy="14" r="3.5" fill="#F2A93B"/></svg></div></div>
+<svg class="bt-word" viewBox="0 0 370 150"><defs><mask id="btw"><rect width="370" height="150" fill="#fff"/><circle class="bt-bite bw1" cx="334" cy="50" r="24" fill="#000"/><circle class="bt-bite bw2" cx="306" cy="44" r="14" fill="#000"/><circle class="bt-bite bw3" cx="338" cy="80" r="15" fill="#000"/></mask></defs>
+<g mask="url(#btw)" fill="#FFF1DF" font-family="Dela Gothic One" font-size="118"><text class="bt-l" x="0" y="118">х</text><text class="bt-l" x="76.6" y="118">р</text><text class="bt-l" x="152.1" y="118">у</text><text class="bt-l" x="230.5" y="118">м</text></g>
+<circle class="bt-crumb w1" cx="352" cy="28" r="5" fill="#FFF1DF"/><circle class="bt-crumb w2" cx="362" cy="46" r="3.5" fill="#FFF1DF"/><circle class="bt-crumb w3" cx="300" cy="22" r="3" fill="#FFF1DF"/></svg>
+<p class="bt-tag">готовим · ржём · считаем КБЖУ</p></div>
+<script>window.__boot0=Date.now();try{if(sessionStorage.getItem('hrumSplash'))document.getElementById('boot').className='quick';else sessionStorage.setItem('hrumSplash','1')}catch(e){}</script>
 <div id="app">
   <main id="view" class="view" tabindex="-1"></main>
 </div>
@@ -31,36 +39,26 @@
 </nav>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="js/lib/config.js?v=e8693374f5"></script>
-<script src="js/lib/store.js?v=e8693374f5"></script>
-<script src="js/lib/ai.js?v=e8693374f5"></script>
-<script src="js/recipes/stroganoff.js?v=e8693374f5"></script>
-<script src="js/recipes/chashushuli-pasta.js?v=e8693374f5"></script>
-<script src="js/recipes/tikka-masala.js?v=e8693374f5"></script>
-<script src="js/recipes/sichuan-beef.js?v=e8693374f5"></script>
-<script src="js/recipes/shawarma-bowl.js?v=e8693374f5"></script>
-<script src="js/recipes/smash-night.js?v=e8693374f5"></script>
-<script src="js/recipes/taco-night.js?v=e8693374f5"></script>
-<script src="js/recipes/chicken-potato-tray.js?v=e8693374f5"></script>
-<script src="js/recipes/buckwheat-merchant.js?v=e8693374f5"></script>
-<script src="js/recipes/teriyaki-chicken.js?v=e8693374f5"></script>
-<script src="js/recipes/romance-duo.js?v=e8693374f5"></script>
-<script src="js/core.js?v=e8693374f5"></script>
-<script src="js/data.js?v=e8693374f5"></script>
-<script src="js/img.js?v=e8693374f5"></script>
-<script src="js/social.js?v=e8693374f5"></script>
-<script src="js/gen.js?v=e8693374f5"></script>
-<script src="js/ui/today.js?v=e8693374f5"></script>
-<script src="js/ui/book.js?v=e8693374f5"></script>
-<script src="js/ui/recipe.js?v=e8693374f5"></script>
+<script src="js/lib/config.js?v=4bf3e92c62"></script>
+<script src="js/lib/store.js?v=4bf3e92c62"></script>
+<script src="js/lib/ai.js?v=4bf3e92c62"></script>
+<script src="js/recipes/romance-duo.js?v=4bf3e92c62"></script>
+<script src="js/core.js?v=4bf3e92c62"></script>
+<script src="js/data.js?v=4bf3e92c62"></script>
+<script src="js/img.js?v=4bf3e92c62"></script>
+<script src="js/social.js?v=4bf3e92c62"></script>
+<script src="js/gen.js?v=4bf3e92c62"></script>
+<script src="js/ui/today.js?v=4bf3e92c62"></script>
+<script src="js/ui/book.js?v=4bf3e92c62"></script>
+<script src="js/ui/recipe.js?v=4bf3e92c62"></script>
 <script src="js/duo-art.js?v=x"></script>
-<script src="js/duo.js?v=e8693374f5"></script>
-<script src="js/guides.js?v=e8693374f5"></script>
-<script src="js/fx.js?v=e8693374f5"></script>
-<script src="js/ui/cook.js?v=e8693374f5"></script>
-<script src="js/ui/plan.js?v=e8693374f5"></script>
-<script src="js/ui/friends.js?v=e8693374f5"></script>
-<script src="js/ui/settings.js?v=e8693374f5"></script>
-<script src="js/app.js?v=e8693374f5"></script>
+<script src="js/duo.js?v=4bf3e92c62"></script>
+<script src="js/guides.js?v=4bf3e92c62"></script>
+<script src="js/fx.js?v=4bf3e92c62"></script>
+<script src="js/ui/cook.js?v=4bf3e92c62"></script>
+<script src="js/ui/plan.js?v=4bf3e92c62"></script>
+<script src="js/ui/friends.js?v=4bf3e92c62"></script>
+<script src="js/ui/settings.js?v=4bf3e92c62"></script>
+<script src="js/app.js?v=4bf3e92c62"></script>
 </body>
 </html>
