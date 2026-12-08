@@ -58,7 +58,10 @@
 
     /* оценка */
     h += '<section class="sec card pad"><p class="h-sec">' + (v ? 'Твоя оценка: ' + v.score : 'Твоя оценка') + '</p><div class="scale" role="group" aria-label="Оценка от 1 до 10">' +
-      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<button type="button" data-rate="' + n + '" aria-pressed="' + (!!v && v.score === n) + '">' + n + '</button>'; }).join('') + '</div></section>';
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<button type="button" data-rate="' + n + '" aria-pressed="' + (!!v && v.score === n) + '">' + n + '</button>'; }).join('') + '</div>' +
+      '<textarea class="inp rv-c" id="rvc" rows="2" placeholder="Что зашло, что нет: «пересолил», «соус огонь», «долго»…" style="margin-top:10px">' + E((v && v.comment) || '') + '</textarea>' +
+      '<div class="share-row"><button type="button" class="btn btn-soft btn-s" data-rvsave>Сохранить отзыв</button>' + (v ? '<button type="button" class="btn btn-soft btn-s" data-rvcopy>Скопировать для шефа</button>' : '') + '</div>' +
+      '<p class="small muted" style="margin-top:6px">Отзыв вставь мне в чат — следующие рецепты подстрою под него.</p></section>';
 
     /* друзья: оценки и фото — свой узел, обновляется отдельно */
     h += '<section class="sec" id="hub" data-rid="' + E(r.id) + '">' + (Z.social ? Z.social.recipeHTML(r) : '') + '</section>';
@@ -79,7 +82,9 @@
       var hf = e.target.closest('[data-fav]'); if (hf) { var on = D.toggleFav(hf.getAttribute('data-fav')); hf.setAttribute('aria-pressed', on);  Z.haptic(8); Z.toast(on ? 'Сохранил в «Сохранённое»' : 'Убрал из сохранённого'); return; }
       if (!r) return;
       if ((b = e.target.closest('[data-g]'))) { var g = Math.max(1, Math.min(16, Z.portions(r) + +b.getAttribute('data-g'))); Z.ls.set(gKey(r.id), g); Z.haptic(6); Z.render(true); return; }
-      if ((b = e.target.closest('[data-rate]'))) { var n = +b.getAttribute('data-rate'), v = D.review(r.id); D.rate(r.id, v && v.score === n ? 0 : n); Z.haptic(8); return; }
+      if ((b = e.target.closest('[data-rate]'))) { var n = +b.getAttribute('data-rate'), v = D.review(r.id), cm = (el.querySelector('#rvc') || {}).value || (v && v.comment) || ''; D.rate(r.id, v && v.score === n ? 0 : n, cm); Z.haptic(8); return; }
+      if (e.target.closest('[data-rvsave]')) { var v2 = D.review(r.id), c2 = el.querySelector('#rvc').value.trim(); if (!v2) { Z.toast('Сначала поставь оценку'); return; } D.rate(r.id, v2.score, c2); Z.toast('Отзыв сохранён'); return; }
+      if (e.target.closest('[data-rvcopy]')) { Z.copyReview(r.id); return; }
       if (e.target.closest('[data-cook]')) { Z.cook.open(r.id, null); return; }
       if (e.target.closest('[data-shop]')) { D.shopAddRecipe(r.id, Z.portions(r)); Z.haptic(10); Z.toast('В покупках: ' + r.title, 'Открыть', function () { Z.go('plan/shop'); }); return; }
       if (e.target.closest('[data-plan]')) { planSheet(r); return; }

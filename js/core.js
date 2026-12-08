@@ -245,3 +245,9 @@
   }
   setInterval(tick, 60000); setTimeout(tick, 5000);
 })();
+
+/* отзыв одним текстом — чтобы вставить шефу в чат */
+Z.copyReview = function (id) {
+  var D = Z.data, r = D.byId(id), v = D.review(id); if (!r || !v) return;
+  Z.shareList('copy', 'Отзыв: ' + r.title + ' — ' + v.score + '/10', v.comment ? ['', v.comment] : []);
+};

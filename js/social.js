@@ -57,6 +57,7 @@
 
   /* ---------- оценки и фото друзей к рецепту: свой узел, обновляется точечно ---------- */
   function recipeHTML(r) {
+    if (!(window.KukingStore && KukingStore.enabled)) return '';
     var x = recipeData[r.id], h = '<h2 class="h-sec">Друзья о блюде</h2>';
     if (!on()) return h + '<p class="small muted">Войди, чтобы видеть оценки и фото друзей.</p>';
     var revs = []; Object.keys(st.reviews).forEach(function (u) { if (u !== uid() && st.reviews[u][r.id]) revs.push({ u: u, v: st.reviews[u][r.id] }); });

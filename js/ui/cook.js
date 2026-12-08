@@ -112,6 +112,7 @@
     } else if (s.type === 'final') {
       h += '<div class="final"><p class="big">Приятного<br>аппетита</p><p style="margin-top:18px;color:var(--cook-muted)">Как вышло? Оценка поможет подобрать следующее блюдо.</p>' +
         '<div class="scale" style="margin-top:16px">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { var v = D.review(r.id); return '<button type="button" data-rate="' + n + '" aria-pressed="' + (!!v && v.score === n) + '" style="background:var(--cook-soft);border-color:var(--cook-line);color:var(--cook-ink)">' + n + '</button>'; }).join('') + '</div>' +
+        '<textarea class="inp rv-c" id="ckrv" rows="2" placeholder="Пару слов: что зашло, что нет" style="margin-top:12px;background:var(--cook-soft);color:var(--cook-ink);border-color:var(--cook-line)">' + E((D.review(r.id) || {}).comment || '') + '</textarea>' +
         '<button type="button" class="btn btn-act btn-wide" data-finish style="margin-top:18px">Готово</button></div>';
     }
     var full = s.type === 'shop' ? (r.ingredients || []).every(function (x) { return C.st.have[x.id]; }) : s.type === 'tools' ? allTools().every(function (id) { return C.st.tools[id]; }) : false;
@@ -272,7 +273,7 @@
       if ((b = e.target.closest('[data-who]'))) { C.who = b.getAttribute('data-who'); Z.ls.set('kuking:who5', C.who); show(C.idx, 0); return; }
       if ((b = e.target.closest('[data-t]'))) { tAct(b.closest('[data-timer]'), b.getAttribute('data-t')); return; }
       if ((b = e.target.closest('[data-tpill]'))) { var id = b.getAttribute('data-tpill'); for (var j = 0; j < C.sl.length; j++) if (timersOf(C.sl[j]).some(function (x) { return C.r.id + ':' + x.id === id; })) { show(j, j > C.idx ? 1 : -1); break; } if (leftOf(TM[id]) === 0) { delete TM[id]; saveTM(); stopAlarm(); } return; }
-      if ((b = e.target.closest('[data-rate]'))) { D.rate(C.r.id, +b.getAttribute('data-rate')); C.el.querySelectorAll('[data-rate]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); x.style.background = x === b ? 'var(--act)' : 'var(--cook-soft)'; x.style.color = x === b ? 'var(--act-ink)' : 'var(--cook-ink)'; }); Z.haptic(8); return; }
+      if ((b = e.target.closest('[data-rate]'))) { D.rate(C.r.id, +b.getAttribute('data-rate'), (C.el.querySelector('#ckrv') || {}).value || ''); C.el.querySelectorAll('[data-rate]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); x.style.background = x === b ? 'var(--act)' : 'var(--cook-soft)'; x.style.color = x === b ? 'var(--act-ink)' : 'var(--cook-ink)'; }); Z.haptic(8); return; }
       if (e.target.closest('[data-finish]')) finish();
     };
     /* свайп по слайду */
@@ -286,6 +287,7 @@
     el.tabIndex = -1; el.focus();
   }
   function finish() {
+    var rv = C.el.querySelector('#ckrv'), vv = D.review(C.r.id); if (rv && vv && rv.value.trim() !== (vv.comment || '')) D.rate(C.r.id, vv.score, rv.value.trim());
     var r = C.r, day = C.day;
     if (D.dayIds(day).indexOf(r.id) >= 0 && !D.isCooked(day, r.id)) D.setCooked(day, r.id, true);
     else if (!D.dayIds(day).length || D.dayIds(day).indexOf(r.id) < 0) { D.planAdd(day, r.id, C.g); D.setCooked(day, r.id, true); }
