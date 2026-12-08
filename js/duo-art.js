@@ -126,7 +126,6 @@
     cover: function () {
       var h = '<g transform="translate(48 70.2) scale(.46)">' + salad() + '</g><g transform="translate(168 70.2) scale(.46)">' + chicken() + '</g>';
       h += circ(200, 46, 15, 'rgba(255,241,223,.14)') + circ(200, 46, 10, '#7A1F35') + circ(200, 214, 15, 'rgba(255,241,223,.14)') + circ(200, 214, 10, '#7A1F35');
-      h += circ(200, 130, 16, 'rgba(242,169,59,.25)') + circ(200, 130, 8, C.cream) + circ(200, 130, 3, C.gold);
       return svg(C.ink, h);
     }
   };

@@ -12,13 +12,13 @@
     h += '<div class="hero hero-xl">' + Z.img.html(r, '', 'height:100%') + '<button type="button" class="icon-btn back" data-back aria-label="Назад">' + Z.icon('back') + '</button><button type="button" class="icon-btn hero-heart" data-fav="' + E(r.id) + '" aria-pressed="' + D.isFav(r.id) + '" aria-label="В избранное">' + Z.icon('heart') + '</button></div>';
     h += '<div class="rcard"><p class="r-kicker">' + E(r.drink ? 'Коктейль' : D.MODE[D.mode(r)]) + (r.meta && r.meta.cuisine && !r.drink ? ' · ' + E(r.meta.cuisine) : '') + '</p>';
     h += '<h1 class="d2" style="margin-top:6px">' + E(r.title) + '</h1>';
-    h += '<div class="bar portions-top" style="margin-top:14px"><div><p style="font-weight:600">' + g + ' ' + Z.plural(g, 'порция', 'порции', 'порций') + '</p><p class="small muted">' + (k && k.kcal && !r.drink ? 'всего ' + Math.round(k.kcal * g) + ' ккал · Б ' + Math.round((k.p || 0) * g) + ' · Ж ' + Math.round((k.f || 0) * g) + ' · У ' + Math.round((k.c || 0) * g) : 'в рецепте ' + r.baseGuests) + '</p></div><div class="stepper">' +
+    h += '<div class="bar portions-top" style="margin-top:14px"><div><p style="font-weight:600">' + g + ' ' + Z.plural(g, 'порция', 'порции', 'порций') + '</p><p class="small muted">' + (k && k.kcal && !r.drink ? 'на одного ' + k.kcal + ' ккал · всего ' + Math.round(k.kcal * g) : 'в рецепте ' + r.baseGuests) + '</p></div><div class="stepper">' +
       '<button type="button" class="icon-btn" data-g="-1" aria-label="Меньше порций">' + Z.icon('minus') + '</button><span class="num" aria-live="polite">' + g + '</span>' +
       '<button type="button" class="icon-btn" data-g="1" aria-label="Больше порций">' + Z.icon('plus') + '</button></div></div>';
     if (r.tagline) h += '<p class="lead" style="font-size:16px;color:var(--muted)">' + E(r.tagline.replace(/\s·\s/g, ', ')) + '</p>';
     var miss = D.kitMiss ? D.kitMiss(r) : [], avd = D.avoidHit ? D.avoidHit(r) : null;
     if (miss.length || avd) h += '<p class="small" style="margin-top:8px;color:var(--muted)">' + (avd ? Z.icon('alert', 'ico-s') + 'Тут есть то, что ты не любишь: ' + E(avd) + '. ' : '') + (miss.length ? Z.icon('pan', 'ico-s') + 'Понадобится: ' + E(miss.join(', ').toLowerCase()) + ' — у тебя не отмечено.' : '') + '</p>';
-    h += '<div class="r-chips"><span>' + Z.icon('clock', 'ico-s') + Z.dur(D.total(r)) + '</span>' + (D.active(r) ? '<span>' + Z.icon('knife', 'ico-s') + 'руками ' + D.active(r) + ' мин</span>' : '') + '<span>' + Z.icon('people', 'ico-s') + r.baseGuests + ' ' + Z.plural(r.baseGuests, 'порция', 'порции', 'порций') + '</span>' + (v ? '<span>' + Z.icon('star', 'ico-s') + v.score + '/10</span>' : '') + D.DIET.filter(function (d) { return D.dietShown(d[0]) && D.diet(r)[d[0]] && !(d[0] === 'veg' && D.diet(r).vegan && D.dietShown('vegan')); }).map(function (d) { return '<span class="diet">' + d[1] + '</span>'; }).join('') + '</div>';
+    h += '<div class="r-chips"><span>' + Z.icon('clock', 'ico-s') + Z.dur(D.total(r)) + '</span>' + (D.active(r) ? '<span>' + Z.icon('knife', 'ico-s') + 'руками ' + D.active(r) + ' мин</span>' : '') + (v ? '<span>' + Z.icon('star', 'ico-s') + v.score + '/10</span>' : '') + D.DIET.filter(function (d) { return D.dietShown(d[0]) && D.diet(r)[d[0]] && !(d[0] === 'veg' && D.diet(r).vegan && D.dietShown('vegan')); }).map(function (d) { return '<span class="diet">' + d[1] + '</span>'; }).join('') + '</div>';
     if (r.drink) {
       var abv = r.abv || 0, lvl = abv === 0 ? 'без алкоголя' : abv < 12 ? 'лёгкий' : abv < 25 ? 'средней крепости' : 'крепкий';
       h += '<section class="kbju"><div class="kb-top"><div><p class="kb-k">' + (abv ? '≈ <span data-tick="' + abv + '">' + abv + '</span><small> % об.</small>' : '0<small> % об.</small>') + '</p><p class="small muted">' + lvl + ' · бокал около 0,3 л со льдом</p></div><div class="kb-glass" aria-hidden="true">' + Z.icon('glass') + '</div></div>' +
@@ -26,23 +26,24 @@
         '<p class="small muted" style="margin-top:10px">Крепость примерная, с учётом таяния льда. Пей с удовольствием и в меру.</p></section>';
     } else if (k && k.kcal) {
       var pe = (k.p || 0) * 4, fe = (k.f || 0) * 9, ce = (k.c || 0) * 4, tot = pe + fe + ce || 1, pr = D.profile(), norm = pr.kcal || 0;
-      var col = function (lbl, gr, e, cls, tgt) { return '<div class="kb-col ' + cls + '"><b><span data-tick="' + (gr || 0) + '">' + (gr || 0) + '</span><small> г</small></b><span>' + lbl + '</span><i><u style="width:' + Math.round(e / tot * 100) + '%"></u></i><small class="muted">' + Math.round(e / tot * 100) + '% энергии' + (tgt ? ' · норма ' + tgt + ' г' : '') + '</small></div>'; };
-      h += '<section class="kbju"><div class="kb-top"><div><p class="kb-k"><span data-tick="' + k.kcal + '">' + k.kcal + '</span><small> ккал</small></p><p class="small muted">на 1 порцию' + (norm ? ' · ' + Math.round(k.kcal / norm * 100) + '% твоей нормы на приём' : ' · ≈ ' + Math.round(k.kcal / 2000 * 100) + '% от 2000 ккал в день') + '</p></div>' +
+      var T = function (x) { return Math.round((x || 0) * g); };
+      var col = function (lbl, gr, e, cls) { return '<div class="kb-col ' + cls + '"><b><span data-tick="' + gr + '">' + gr + '</span><small> г</small></b><span>' + lbl + '</span><i><u style="width:' + Math.round(e / tot * 100) + '%"></u></i><small class="muted">' + Math.round(e / tot * 100) + '% энергии</small></div>'; };
+      h += '<section class="kbju"><div class="kb-top"><div><p class="kb-k"><span data-tick="' + T(k.kcal) + '">' + T(k.kcal) + '</span><small> ккал</small></p><p class="small muted">всего на ' + g + ' ' + Z.plural(g, 'порцию', 'порции', 'порций') + '</p></div>' +
         '<div class="kb-ring" style="--p:' + Math.round(pe / tot * 100) + ';--f:' + Math.round(fe / tot * 100) + '" aria-hidden="true"></div></div>' +
-        '<div class="kb-cols">' + col('белки', k.p, pe, 'kb-p', pr.prot) + col('жиры', k.f, fe, 'kb-f', pr.fat) + col('углеводы', k.c, ce, 'kb-c', pr.carb) + '</div>' +
-        '<p class="small muted" style="margin-top:10px">' + (g === 1 ? 'На 1 порцию' : 'На все ' + g + ' ' + Z.plural(g, 'порцию', 'порции', 'порций')) + ': ' + Math.round(k.kcal * g) + ' ккал, Б ' + Math.round((k.p || 0) * g) + ' / Ж ' + Math.round((k.f || 0) * g) + ' / У ' + Math.round((k.c || 0) * g) + ' г. Значения примерные.</p></section>';
+        '<div class="kb-cols">' + col('белки', T(k.p), pe, 'kb-p') + col('жиры', T(k.f), fe, 'kb-f') + col('углеводы', T(k.c), ce, 'kb-c') + '</div>' +
+        '<p class="small muted" style="margin-top:10px">На одного: <b style="color:var(--ink)">' + k.kcal + ' ккал</b>, Б ' + (k.p || 0) + ' / Ж ' + (k.f || 0) + ' / У ' + (k.c || 0) + ' г' + (norm ? ' · ' + Math.round(k.kcal / norm * 100) + '% твоей нормы на приём' : '') + '. Значения примерные.</p></section>';
     }
     var me = r.drink ? null : D.forMe(r);
     if (me && Math.abs(me.f - 1) >= 0.1) h += '<div class="forme"><span aria-hidden="true">' + Z.icon('scale') + '</span><div><p style="font-weight:600">Под тебя: порция ×' + String(me.f).replace('.', ',') + '</p><p class="small muted">' + E(me.why) + ' — это ≈ ' + me.kcal + ' ккал и ' + me.p + ' г белка. Кладёшь на тарелку в ' + String(me.f).replace('.', ',') + ' раза ' + (me.f > 1 ? 'больше' : 'меньше') + ' обычной порции.</p></div></div>';
     if (Z.duo && r.menu) h += Z.duo.page(r, g);
     /* продукты по группам */
-    h += '<section class="sec"><h2 class="h-sec">Что нужно</h2>';
+    h += '<section class="sec"><h2 class="h-sec">Что нужно</h2><p class="small muted">Отметь, что уже есть дома: это не попадёт в покупки. Снял отметку — убрал из кладовки.</p>';
     var groups = r.groups || ['Продукты'];
     groups.forEach(function (gn, gi) {
       var items = (r.ingredients || []).filter(function (i) { return (i.g || 0) === gi; }); if (!items.length) return;
       h += '<p class="grp">' + E(gn) + '</p><ul class="list">' + items.map(function (i) {
         var q = i.amount == null ? (i.unitText || '') : Z.fmtNum(D.scale(i, i.amount, g, r.baseGuests)) + ' ' + i.unit, p = D.pFind(i.name);
-        return '<li class="li' + (p ? ' is-home' : '') + '"><span>' + (p ? '<span class="home-chk" aria-hidden="true">' + Z.icon('check') + '</span>' : '') + E(i.name) + (p ? ' <span class="small" style="color:var(--ok)">куплено</span>' : '') + '</span><span class="muted" style="white-space:nowrap">' + E(q) + '</span></li>';
+        return '<li class="li ing-li' + (p ? ' is-home' : '') + '"><button type="button" class="ing-home" data-ihome="' + E(i.name) + '" aria-pressed="' + !!p + '"><span class="ing-box" aria-hidden="true">' + (p ? Z.icon('check') : '') + '</span><span class="grow">' + E(i.name) + (p ? ' <span class="small" style="color:var(--ok)">есть дома</span>' : '') + '</span><span class="muted" style="white-space:nowrap">' + E(q) + '</span></button></li>';
       }).join('') + '</ul>';
     });
     h += '</section>';
@@ -83,6 +84,7 @@
       if (!r) return;
       if ((b = e.target.closest('[data-g]'))) { var g = Math.max(1, Math.min(16, Z.portions(r) + +b.getAttribute('data-g'))); Z.ls.set(gKey(r.id), g); Z.haptic(6); Z.render(true); return; }
       if ((b = e.target.closest('[data-rate]'))) { var n = +b.getAttribute('data-rate'), v = D.review(r.id), cm = (el.querySelector('#rvc') || {}).value || (v && v.comment) || ''; D.rate(r.id, v && v.score === n ? 0 : n, cm); Z.haptic(8); return; }
+      if ((b = e.target.closest('[data-ihome]'))) { var nm = b.getAttribute('data-ihome'), hp = D.pFind(nm); if (hp) { D.pDel(D.pantry().indexOf(hp)); } else { D.pPut({ name: Z.data.clean ? Z.data.clean(nm) : nm, amount: null, unit: '', exp: null, noexp: true }); D.shopDropExtra(nm); } Z.haptic(6); return; }
       if (e.target.closest('[data-rvsave]')) { var v2 = D.review(r.id), c2 = el.querySelector('#rvc').value.trim(); if (!v2) { Z.toast('Сначала поставь оценку'); return; } D.rate(r.id, v2.score, c2); Z.toast('Отзыв сохранён'); return; }
       if (e.target.closest('[data-rvcopy]')) { Z.copyReview(r.id); return; }
       if (e.target.closest('[data-cook]')) { Z.cook.open(r.id, null); return; }
