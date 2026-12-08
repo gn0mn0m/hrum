@@ -273,7 +273,9 @@
   function consume(r, guests) {
     if (!r) return;
     (r.ingredients || []).forEach(function (ing) {
-      var p = pFind(ing.name); if (!p || p.amount == null || p.amount === '') return;
+      var p = pFind(ing.name); if (!p) return;
+      /* «просто есть» без количества: ушло в блюдо — убираем. Соль, сахар, масла, специи, соусы, мука и расходники остаются */
+      if (p.amount == null || p.amount === '') { if (!/соль|сахар|масло|перец|специ|соус|уксус|мука|крахмал|кунжут|паприк|зира|мёд|мед|полотен|пергамент|плёнк|пленк|лёд|лед\b/i.test(p.name + ' ' + ing.name)) pantry.splice(pantry.indexOf(p), 1); return; }
       var need = norm(scaleVal(ing, ing.amount, guests || r.baseGuests, r.baseGuests), ing.unit, ing.name), have = norm(p.amount, p.unit, p.name);
       if (need.a == null || have.a == null || need.u !== have.u) return;
       var left = have.a - need.a;

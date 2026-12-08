@@ -1,5 +1,5 @@
 /* Service worker «Хрум»: офлайн и обновления. Версия кэша = хэш файлов сборки. */
-var CACHE = 'kuking-18098b4666';
+var CACHE = 'kuking-ec3435a5d4';
 var ASSETS = [
 "./",
 "css/app.css",
