@@ -69,7 +69,7 @@
 
     h += '<section class="sec row" style="justify-content:center;gap:4px;flex-wrap:wrap">' +
       (Z.img && window.KukingAI && KukingAI.canImage && KukingAI.canImage() ? '<button type="button" class="btn btn-ghost btn-s" data-photo>Переснять фото</button>' : '') +
-      '<button type="button" class="btn btn-ghost btn-s" data-share>' + Z.icon('share') + 'Поделиться</button><button type="button" class="btn btn-ghost btn-s" data-hide style="color:var(--warn)">В корзину</button></section>';
+      '<button type="button" class="btn btn-ghost btn-s" data-share>' + Z.icon('share') + 'Поделиться</button><button type="button" class="btn btn-ghost btn-s" data-prompt>Скопировать промпт</button><button type="button" class="btn btn-ghost btn-s" data-hide style="color:var(--warn)">В корзину</button></section>';
     h += '<div style="height:84px"></div>';
     h += '<div class="dock"><div class="dock-in"><button type="button" class="btn btn-soft" data-plan>В план</button><button type="button" class="btn btn-line" data-shop>В покупки</button><button type="button" class="btn btn-act" data-cook>Готовить</button></div></div>';
     return h;
@@ -92,6 +92,7 @@
       if (e.target.closest('[data-plan]')) { planSheet(r); return; }
       if (e.target.closest('[data-photo]')) { Z.img.redo(r); Z.toast('Снимаю новое фото, это 20–60 секунд'); return; }
       if (e.target.closest('[data-share]')) { share(r); return; }
+      if (e.target.closest('[data-prompt]')) { Z.copyText(Z.artPrompt(r), 'Промпт скопирован — вставь в ChatGPT или Gemini'); return; }
       if (e.target.closest('[data-hide]')) { D.hide(r.id); Z.back('book'); Z.toast('«' + r.title + '» в корзине', 'Вернуть', function () { D.restore(r.id); }); return; }
       if (Z.social) Z.social.recipeClick(e, r);
     };

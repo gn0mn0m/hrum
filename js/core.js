@@ -194,6 +194,7 @@
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
     return new Promise(function (ok, no) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } a.remove(); });
   }
+  Z.copyText = function (t, ok) { copy(t).then(function () { Z.toast(ok || 'Скопировал'); }, function () { Z.toast('Не вышло скопировать'); }); };
   Z.shareList = function (how, title, lines, hash) {
     var text = title + '\n' + lines.join('\n').replace(/^\n+/, '\n');
     if (how === 'tg') {
@@ -247,6 +248,16 @@
 })();
 
 /* отзыв одним текстом — чтобы вставить шефу в чат */
+/* Промпт для картинки: вставить в ChatGPT / Gemini руками. Свой r.prompt в рецепте важнее, иначе собираем из названия и состава. */
+Z.ART_STYLE = 'Стиль «Хрум»: плоская векторная иллюстрация, вид строго сверху, блюдо по центру. Простые геометрические формы, ровные заливки, без градиентов, текстур, обводок и фотореализма. ' +
+  'Фон — сплошной цвет из палитры: тёмный чугун #1C120C, корка #F2A93B, перчик #E8452C, базилик #3F7A2A или корочка #8A4B1C. Посуда: тарелка цвета сливок #FFFAF3 с тонким бежевым ободком, или чёрная сковорода с ручкой. ' +
+  'Мягкая полупрозрачная тень, смещённая вправо-вниз. Сочные цвета, аккуратно и аппетитно. Без людей, рук, текста, букв, логотипов и водяных знаков. Формат 3:2, горизонтально.';
+Z.artPrompt = function (r) {
+  if (!r) return '';
+  if (r.prompt) return r.prompt + '\n\n' + Z.ART_STYLE;
+  var ing = (r.ingredients || []).filter(function (i) { return (r.groups || [])[i.g || 0] !== 'Расходники'; }).slice(0, 8).map(function (i) { return i.name.replace(/\s*\(.*?\)/g, ''); });
+  return 'Иллюстрация блюда «' + r.title + '»' + (r.tagline ? ': ' + r.tagline.replace(/\s·\s/g, '; ') : '') + '.' + (ing.length ? ' Главное на тарелке: ' + ing.join(', ').toLowerCase() + '.' : '') + '\n\n' + Z.ART_STYLE;
+};
 Z.copyReview = function (id) {
   var D = Z.data, r = D.byId(id), v = D.review(id); if (!r || !v) return;
   Z.shareList('copy', 'Отзыв: ' + r.title + ' — ' + v.score + '/10', v.comment ? ['', v.comment] : []);
