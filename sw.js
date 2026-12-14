@@ -1,5 +1,5 @@
 /* Service worker «Хрум»: офлайн и обновления. Версия кэша = хэш файлов сборки. */
-var CACHE = 'kuking-211c8c6328';
+var CACHE = 'kuking-6db8c91cbf';
 var ASSETS = [
 "./",
 "css/app.css",
@@ -19,6 +19,15 @@ var ASSETS = [
 "icons/icon-192.png",
 "icons/icon-512.png",
 "icons/maskable-512.png",
+"img/duo-dinner/1.jpg",
+"img/duo-dinner/2.jpg",
+"img/duo-dinner/3.jpg",
+"img/duo-dinner/4.jpg",
+"img/duo-dinner/5.jpg",
+"img/duo-dinner/6.jpg",
+"img/duo-dinner/7.jpg",
+"img/duo-dinner/8.jpg",
+"img/duo-dinner/9.jpg",
 "index.html",
 "js/app.js",
 "js/core.js",
