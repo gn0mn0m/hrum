@@ -67,7 +67,7 @@
   }
   /* разметка фото: <div class="ph" data-img="id"> — сама подставит картинку, когда она будет */
   function html(r, cls, style) {
-    if (r.art && Z.duoArt && Z.duoArt[r.art]) return '<div class="ph ph-art ' + (cls || '') + '" style="--ph-c:#2a1b14;' + (style || '') + '">' + Z.duoArt[r.art]() + '</div>'; /* иллюстрация вместо фото */
+    if (r.art && !r.photo && Z.duoArt && Z.duoArt[r.art]) return '<div class="ph ph-art ' + (cls || '') + '" style="--ph-c:#2a1b14;' + (style || '') + '">' + Z.duoArt[r.art]() + '</div>'; /* иллюстрация вместо фото */
     if (r.photo) return '<div class="ph ' + (cls || '') + '" style="--ph-c:' + D.color(r) + ';' + (style || '') + '"><img src="' + Z.esc(r.thumb && !/hero/.test(cls || '') && !/height:100%/.test(style || '') || (r.thumb && /position:absolute/.test(style || '')) ? r.thumb : r.photo) + '" alt="' + Z.esc(r.title) + '" loading="lazy" decoding="async" data-retry="1"></div>';
     var k = key(r), src = k && MEM[k];
     if (!src) want(r);
