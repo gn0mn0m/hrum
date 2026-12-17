@@ -271,7 +271,7 @@ Z.artPrompt = function (r) {
   var L = Z.artList(r);
   return 'Нарисуй ' + L.length + ' отдельных картинок к рецепту «' + r.title + '» — по одной за раз, строго по порядку, в одном стиле. Под каждой подпиши её номер. Если остановишься — я напишу «дальше», продолжай со следующего номера.\n\n' +
     L.map(function (x, i) { return (i + 1) + '. ' + (i ? x.k.charAt(0).toUpperCase() + x.k.slice(1) : 'Обложка') + '. ' + x.d; }).join('\n') +
-    '\n\nОбщий ' + Z.ART_STYLE.charAt(0).toLowerCase() + Z.ART_STYLE.slice(1) + ' Продукты, посуда и цвета блюда одинаковые на всех картинках.';
+    '\n\nОбщий ' + (r.artOnly ? Z.ART_STYLE.replace(', мелкая зелень', '').replace('базилик #3F7A2A', 'тёмно-зелёный #3F7A2A (только фон и посуда)') : Z.ART_STYLE).replace(/^./, function (c) { return c.toLowerCase(); }) + ' Продукты, посуда и цвета блюда одинаковые на всех картинках.' + (r.artOnly ? '\n\nВАЖНО: ' + r.artOnly : '');
 };
 Z.copyReview = function (id) {
   var D = Z.data, r = D.byId(id), v = D.review(id); if (!r || !v) return;
