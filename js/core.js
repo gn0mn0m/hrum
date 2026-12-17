@@ -269,7 +269,7 @@ Z.artList = function (r) {
 Z.artPrompt = function (r) {
   if (!r) return '';
   var L = Z.artList(r);
-  return 'Нарисуй ' + L.length + ' кадров к рецепту «' + r.title + '», строго по порядку, в одном стиле. Делай все фотографии в одной генерации: одна картинка-сетка, в углу каждого кадра его номер.\n\n' +
+  return 'Нарисуй ' + L.length + ' ' + Z.plural(L.length, 'кадр', 'кадра', 'кадров') + ' к рецепту «' + r.title + '», строго по порядку, в одном стиле. Делай все фотографии в одной генерации: одна картинка-сетка, в углу каждого кадра его номер.\n\n' +
     L.map(function (x, i) { return (i + 1) + '. ' + (i ? x.k.charAt(0).toUpperCase() + x.k.slice(1) : 'Обложка') + '. ' + x.d; }).join('\n') +
     '\n\nОбщий ' + (r.artOnly ? Z.ART_STYLE.replace(', мелкая зелень', '').replace('базилик #3F7A2A', 'тёмно-зелёный #3F7A2A (только фон и посуда)') : Z.ART_STYLE).replace(/^./, function (c) { return c.toLowerCase(); }) + ' Продукты, посуда и цвета блюда одинаковые на всех картинках.' + (r.artOnly ? '\n\nВАЖНО: ' + r.artOnly : '');
 };
