@@ -741,6 +741,7 @@ body { background: var(--bg); }
 .mag-wide { display: block; height: 250px; margin: 4px 0 18px; }
 .mag-wide .mag-t b { font-size: 30px; }
 .duo-menu { padding: 18px 18px 16px; border-radius: 18px; background: var(--act-soft); color: var(--ink); }
+.duo-wide { display: block; width: 100%; height: auto; border-radius: 12px; margin-bottom: 14px; }
 .duo-kick { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); margin: 0; }
 .duo-lede { font-size: 15px; line-height: 1.45; margin: 6px 0 4px; }
 .duo-course { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 14px 0 2px; border-top: 1px solid var(--line-2); margin-top: 10px; }

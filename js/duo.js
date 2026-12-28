@@ -20,7 +20,7 @@
   function dishK(r, i) { var d = (r.dishes || [])[i]; return d && d.kcal ? '<span class="duo-k">' + d.kcal + ' ккал · Б ' + d.p + ' · Ж ' + d.f + ' · У ' + d.c + '</span>' : ''; }
   function menu(r) {
     var m = r.menu; if (!m) return '';
-    return '<div class="duo-menu"><p class="duo-kick">' + E(m.kicker || 'Меню вечера') + '</p><p class="duo-lede">' + E(m.lede || '') + '</p>' +
+    return '<div class="duo-menu">' + (m.img ? '<img class="duo-wide" src="' + E(m.img) + '" alt="' + E(r.title) + '" loading="lazy" decoding="async">' : '') + '<p class="duo-kick">' + E(m.kicker || 'Меню вечера') + '</p><p class="duo-lede">' + E(m.lede || '') + '</p>' +
       (m.courses || []).map(function (c) {
         return '<div class="duo-course"><span class="duo-n">' + E(c.n) + '</span><div><b>' + E(c.name) + '</b><p>' + E(c.desc) + '</p>' + (c.abv ? '<span class="duo-k">' + E(c.abv) + '</span>' : dishK(r, c.dish)) + '</div></div>';
       }).join('') +
