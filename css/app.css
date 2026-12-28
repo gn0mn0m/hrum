@@ -814,6 +814,7 @@ body { background: var(--bg); }
 .look ul { margin: 6px 0 0; padding: 0; list-style: none; }
 .look li { font-size: 15px; line-height: 1.45; margin-top: 6px; }
 .schemes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-top: 16px; }
+.acts .schemes { margin: 8px 0 12px; }
 .scheme { margin: 0; max-width: 520px; }
 .scheme svg { display: block; width: 100%; height: auto; border-radius: 16px; }
 .scheme figcaption { font-size: 14px; line-height: 1.4; margin-top: 6px; opacity: .8; }

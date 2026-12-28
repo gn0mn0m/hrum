@@ -59,7 +59,7 @@
   function acts(list, lane) {
     return '<ol class="acts">' + (list || []).map(function (a, i) {
       var key = C.idx + ':' + lane + ':' + i, on = !!C.st.done[key];
-      return '<li><button type="button" class="act" role="checkbox" aria-checked="' + on + '" data-act="' + key + '"><span>' + q(a.t) + (a.tool ? '<span class="tool-n">' + E(a.tool) + '</span>' : '') + '</span></button></li>';
+      return '<li><button type="button" class="act" role="checkbox" aria-checked="' + on + '" data-act="' + key + '"><span>' + q(a.t) + (a.tool ? '<span class="tool-n">' + E(a.tool) + '</span>' : '') + '</span></button>' + (a.art && Z.duo ? Z.duo.schemes([a]) : '') + '</li>'; /* art — схема прямо под пунктом */
     }).join('') + '</ol>';
   }
   function timersOf(s) {
