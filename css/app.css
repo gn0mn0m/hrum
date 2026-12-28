@@ -817,6 +817,19 @@ body { background: var(--bg); }
 .pan-chip .ico-s { width: 14px; height: 14px; opacity: .55; }
 .pan-q { border-color: var(--line-2); background: transparent; color: var(--muted); font-weight: 500; padding: 0 14px 0 10px; }
 
+/* рецепт из частей: заготовки заранее / готовка в день */
+.part-sw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.part-sw button { padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--cook-line); background: var(--cook-soft); color: var(--cook-ink); text-align: left; font: inherit; }
+.part-sw button b { display: block; font-size: 16px; }
+.part-sw button small { display: block; margin-top: 2px; font-size: 13px; opacity: .8; }
+.part-sw button[aria-pressed="true"] { background: var(--act); border-color: var(--act); color: var(--act-ink); }
+.part-when { margin: 2px 0 8px; font-weight: 600; font-size: 14px; color: var(--muted); }
+.cook .part-when { color: var(--act); margin-top: 18px; }
+.part-head { margin: 14px 0 0; font-weight: 600; }
+.part-tag { display: inline-block; margin: 0 0 8px; padding: 4px 12px; border-radius: var(--r-pill); font-size: 13px; font-weight: 700; background: var(--act); color: var(--act-ink); }
+.part-tag.part-prep { background: #B9D6A8; color: #1C120C; }
+.prog button.part-start { margin-left: 8px; }
+
 /* готовка: ровный однотонный фон, без полупрозрачных слоёв (на маке давали полосы) */
 .cook { --cook-soft: #261A12; --cook-line: #5A4536; background: var(--cook-bg); }
 .slide { will-change: auto; }

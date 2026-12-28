@@ -258,19 +258,20 @@ Z.ART_STYLE = 'стиль «Хрум»: детализированная апп�
 Z.artList = function (r) {
   var L = [], hasShots = (r.slides || []).some(function (s) { return s.shots && s.shots.length; });
   var ing = (r.ingredients || []).filter(function (i) { return (r.groups || [])[i.g || 0] !== 'Расходники'; }).slice(0, 8).map(function (i) { return i.name.replace(/\s*\(.*?\)/g, ''); });
-  L.push({ k: 'cover', d: r.prompt || ('Готовое блюдо «' + r.title + '»' + (r.tagline ? ': ' + r.tagline.replace(/\s·\s/g, '; ') : '') + '.' + (ing.length ? ' На тарелке: ' + ing.join(', ').toLowerCase() + '.' : '')) });
+  L.push({ src: r.photo, k: 'cover', d: r.prompt || ('Готовое блюдо «' + r.title + '»' + (r.tagline ? ': ' + r.tagline.replace(/\s·\s/g, '; ') : '') + '.' + (ing.length ? ' На тарелке: ' + ing.join(', ').toLowerCase() + '.' : '')) });
   (r.slides || []).forEach(function (s) {
-    if (s.type === 'step') { if (s.shots && s.shots.length) s.shots.forEach(function (x) { L.push({ k: 'шаг «' + s.title + '»', d: x.cap.replace(/[.!]?$/, '.') }); }); else if (!hasShots && r.artSteps !== false) L.push({ k: 'шаг «' + s.title + '»', d: 'процесс на этом шаге: ' + s.title.toLowerCase() + '.' }); }
-    if (s.type === 'serve') (s.plates || []).forEach(function (p) { L.push({ k: 'подача: ' + p.name, d: (p.shot || p.name).replace(/[.!]?$/, '.') }); });
+    if (s.type === 'step') { if (s.shots && s.shots.length) s.shots.forEach(function (x) { L.push({ src: x.src, k: 'шаг «' + s.title + '»', d: x.cap.replace(/[.!]?$/, '.') }); }); else if (!hasShots) L.push({ k: 'шаг «' + s.title + '»', d: 'процесс на этом шаге: ' + s.title.toLowerCase() + '.' }); }
+    if (s.type === 'serve') (s.plates || []).forEach(function (p) { L.push({ src: p.src, k: 'подача: ' + p.name, d: (p.shot || p.name).replace(/[.!]?$/, '.') }); });
   });
   if (!(r.slides || []).some(function (s) { return s.type === 'serve'; })) L.push({ k: 'подача', d: 'то же блюдо красиво подано на тарелке, готово к столу.' });
   return L;
 };
 Z.artPrompt = function (r) {
   if (!r) return '';
-  var L = Z.artList(r);
+  /* часть картинок уже стоит — просим только недостающие; стоят все (или ни одной) — весь список */
+  var all = Z.artList(r), need = all.filter(function (x) { return !x.src; }), L = need.length ? need : all;
   return 'Нарисуй ' + L.length + ' ' + Z.plural(L.length, 'кадр', 'кадра', 'кадров') + ' к рецепту «' + r.title + '», строго по порядку, в одном стиле. Делай все фотографии в одной генерации: одна картинка-сетка, в углу каждого кадра его номер.\n\n' +
-    L.map(function (x, i) { return (i + 1) + '. ' + (i ? x.k.charAt(0).toUpperCase() + x.k.slice(1) : 'Обложка') + '. ' + x.d; }).join('\n') +
+    L.map(function (x, i) { return (i + 1) + '. ' + (x.k === 'cover' ? 'Обложка' : x.k.charAt(0).toUpperCase() + x.k.slice(1)) + '. ' + x.d; }).join('\n') +
     '\n\nОбщий ' + (r.artOnly ? Z.ART_STYLE.replace(', мелкая зелень', '').replace('базилик #3F7A2A', 'тёмно-зелёный #3F7A2A (только фон и посуда)') : Z.ART_STYLE).replace(/^./, function (c) { return c.toLowerCase(); }) + ' Продукты, посуда и цвета блюда одинаковые на всех картинках.' + (r.artOnly ? '\n\nВАЖНО: ' + r.artOnly : '');
 };
 Z.copyReview = function (id) {

@@ -55,7 +55,9 @@
     /* шаги кратко */
     if (r.lite) { D.loadFull(r.id).then(function () { Z.emit('change'); }, function () {}); h += '<section class="sec"><h2 class="h-sec">Как готовим</h2><p class="muted"><span class="spin"></span> Загружаю шаги…</p></section>'; }
     var steps = r.lite ? [] : D.steps(r);
-    if (steps.length) h += '<section class="sec"><h2 class="h-sec">Как готовим</h2><ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">' + steps.map(function (s) { return '<li><b>' + E(s.title) + '</b>' + (s.dur ? ' <span class="small muted">' + E(s.dur) + '</span>' : '') + '</li>'; }).join('') + '</ol></section>';
+    var stepOl = function (list, withTime) { return '<ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">' + list.map(function (s) { return '<li><b>' + E(s.title) + '</b>' + (s.dur ? ' <span class="small muted">' + E(withTime && s.time ? s.time : s.dur) + '</span>' : '') + '</li>'; }).join('') + '</ol>'; };
+    if (steps.length && r.parts) r.parts.forEach(function (p) { h += '<section class="sec"><h2 class="h-sec">' + E(p.name) + '</h2><p class="part-when">' + E(p.when) + '</p>' + stepOl(steps.filter(function (s) { return s.part === p.id; }), true) + '</section>'; });
+    else if (steps.length) h += '<section class="sec"><h2 class="h-sec">Как готовим</h2>' + stepOl(steps) + '</section>';
 
     /* оценка */
     h += '<section class="sec card pad"><p class="h-sec">' + (v ? 'Твоя оценка: ' + v.score : 'Твоя оценка') + '</p><div class="scale" role="group" aria-label="Оценка от 1 до 10">' +
@@ -108,8 +110,10 @@
       lines.push('- ' + i.name + (q ? ' — ' + q : ''));
     });
     lines.push('', 'Как готовить:');
+    var lastPart = null;
     D.steps(r).forEach(function (st, n) {
       var acts = [];
+      if (r.parts && st.part !== lastPart) { lastPart = st.part; var pp = r.parts.filter(function (p) { return p.id === st.part; })[0]; if (pp) lines.push('', pp.name + ', ' + pp.when + ':'); }
       (function walk(o) { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) return o.forEach(walk); if (typeof o.t === 'string') acts.push(o.t); Object.keys(o).forEach(function (k) { if (k !== 't' && k !== 'timer') walk(o[k]); }); })(st.both || st.lanes || st.items || []);
       /* количества подставляем текстом: {id} → «450 г» */
       var txt = acts.map(function (t) { return Z.plain(String(t).replace(/\{(\w+)(?::([\d.]+))?\}/g, function (m, id, p) { return D.qty(r, id, p != null ? parseFloat(p) : null, g); })).replace(/\.\.(?!\.)/g, '.'); }).join(' ');

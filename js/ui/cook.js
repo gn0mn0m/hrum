@@ -11,7 +11,7 @@
   function slidesOf(r) {
     /* ужины-сценарии на двоих: «Меню вечера» и «Кто что делает» — до продуктов */
     var out = (r.slides || []).filter(function (s) { return (s.type === 'menu' || s.type === 'roles') && Z.duo; }).concat([{ type: 'shop', short: 'Продукты' }, { type: 'tools', short: 'Посуда' }]);
-    (r.slides || []).forEach(function (s) { if (s.type === 'step' || s.type === 'serve') out.push(s); });
+    (r.slides || []).forEach(function (s) { if (s.type === 'step' || s.type === 'serve' || (s.type === 'part' && r.parts)) out.push(s); });
     if (!out.some(function (s) { return s.type === 'serve'; })) out.push({ type: 'serve', title: 'Подача', points: [] });
     out.push({ type: 'final' });
     return out;
@@ -49,6 +49,12 @@
   function crew(r) { return r.crew || [{ id: 'chef', name: 'Шеф' }, { id: 'sous', name: 'Су‑шеф' }]; }
   function duo(r) { return D.steps(r).some(function (s) { return s.lanes; }); }
 
+  /* рецепт из частей (r.parts): заготовки заранее и готовка в день — переключатель, метка на шаге, счёт шагов внутри части */
+  function partOf(s) { return (C.r.parts || []).filter(function (p) { return p.id === s.part; })[0] || null; }
+  function partSw(s) {
+    if (!C.r.parts) return '';
+    return '<div class="part-sw" role="group" aria-label="Перейти к части">' + C.r.parts.map(function (p) { return '<button type="button" data-part="' + E(p.id) + '" aria-pressed="' + (s.part === p.id) + '"><b>' + E(p.name) + '</b><small>' + E(p.when) + '</small></button>'; }).join('') + '</div>';
+  }
   function q(t) { return D.rich(C.r, t, C.g); }
   function acts(list, lane) {
     return '<ol class="acts">' + (list || []).map(function (a, i) {
@@ -72,7 +78,10 @@
   function slideHTML(s, i) {
     var r = C.r, h = '';
     if (s.type === 'menu') {
-      h += '<h2 class="d2">Меню вечера</h2>' + Z.duo.menu(r);
+      h += '<h2 class="d2">Меню вечера</h2>' + partSw(s) + Z.duo.menu(r);
+    } else if (s.type === 'part') {
+      var pt = partOf(s) || {};
+      h += partSw(s) + '<p class="part-when">' + E(pt.when || '') + '</p><h2 class="d2">' + E(pt.name || '') + '</h2>' + (s.head ? '<p class="part-head">' + E(s.head) + '</p>' : '') + '<ol class="serve-pts">' + (s.points || []).map(function (p) { return '<li>' + q(p) + '</li>'; }).join('') + '</ol>';
     } else if (s.type === 'roles') {
       h += '<h2 class="d2">Кто что делает</h2><p class="small" style="color:var(--cook-muted);margin-top:6px">' + (r.crew ? '' : 'Решите, кто шеф, а кто су-шеф. ') + 'Дальше каждый смотрит свою колонку.</p>' + Z.duo.roles(r);
     } else if (s.type === 'shop') {
@@ -93,6 +102,7 @@
         }).join('') + '</div>';
       });
     } else if (s.type === 'step') {
+      var sp = partOf(s); if (sp) h += '<p class="part-tag part-' + E(sp.id) + '">' + E(sp.name) + '</p>';
       h += '<p class="small" style="color:var(--cook-muted)">' + E([s.time, s.dur].filter(Boolean).join(', ')) + '</p><h2 class="d2" style="margin-top:4px">' + E(s.title) + '</h2>';
       if (s.sync) h += '<div class="sync"><b>' + (r.crew ? 'Важно всем' : 'Порядок для двоих') + '</b><p>' + q(s.sync) + '</p></div>';
       if (s.lanes) {
@@ -142,7 +152,7 @@
   function prog() {
     var p = C.el.querySelector('.prog');
     p.innerHTML = C.sl.map(function (s, i) {
-      return '<button type="button" role="tab" aria-label="' + E(s.short || s.title || (s.type === 'final' ? 'Финал' : 'Шаг ' + (i + 1))) + '" aria-selected="' + (i === C.idx) + '" data-go="' + i + '" class="' + (i < C.idx ? 'done' : i === C.idx ? 'cur' : '') + '"><span><i></i></span></button>';
+      return '<button type="button" role="tab" aria-label="' + E(s.short || s.title || (s.type === 'final' ? 'Финал' : 'Шаг ' + (i + 1))) + '" aria-selected="' + (i === C.idx) + '" data-go="' + i + '" class="' + (i < C.idx ? 'done' : i === C.idx ? 'cur' : '') + (s.type === 'part' ? ' part-start' : '') + '"><span><i></i></span></button>';
     }).join('');
   }
   function navTxt() {
@@ -150,8 +160,8 @@
     C.el.querySelector('[data-next]').textContent = !n ? 'Закрыть' : n.type === 'final' ? 'Готово' : 'Дальше: ' + (n.short || n.title || 'подача').toLowerCase();
     C.el.querySelector('[data-prev]').disabled = C.idx === 0;
     C.el.querySelector('[data-prev]').style.opacity = C.idx === 0 ? .35 : 1;
-    var st = C.sl.filter(function (s) { return s.type === 'step'; }), si = st.indexOf(C.sl[C.idx]);
-    C.el.querySelector('#ckPos').textContent = si >= 0 ? 'Шаг ' + (si + 1) + ' из ' + st.length : C.r.title;
+    var cur = C.sl[C.idx], cp = partOf(cur), st = C.sl.filter(function (s) { return s.type === 'step' && (!cp || s.part === cur.part); }), si = st.indexOf(cur);
+    C.el.querySelector('#ckPos').textContent = si >= 0 ? (cp ? cp.name + ': шаг ' : 'Шаг ') + (si + 1) + ' из ' + st.length : C.r.title;
   }
   function show(i, dir) {
     i = Math.max(0, Math.min(C.sl.length - 1, i));
@@ -265,6 +275,7 @@
       if ((b = e.target.closest('[data-share]'))) { Z.shareList(b.getAttribute('data-share'), C.r.title + ' · ' + C.g + ' ' + Z.plural(C.g, 'порция', 'порции', 'порций'), shopLines(), '#/r/' + encodeURIComponent(C.r.id)); return; }
       if (e.target.closest('[data-next]')) { Z.haptic(6); if (C.idx >= C.sl.length - 1) return finish(); return show(C.idx + 1, 1); }
       if (e.target.closest('[data-prev]')) { Z.haptic(6); return show(C.idx - 1, -1); }
+      if ((b = e.target.closest('[data-part]'))) { var pid = b.getAttribute('data-part'), pi = C.sl.map(function (s) { return s.type === 'part' ? s.part : ''; }).indexOf(pid); Z.haptic(6); if (pi >= 0 && pi !== C.idx) show(pi, pi > C.idx ? 1 : -1); return; }
       if ((b = e.target.closest('[data-go]'))) { var i = +b.getAttribute('data-go'); if (i !== C.idx) show(i, i > C.idx ? 1 : -1); return; }
       if ((b = e.target.closest('[data-have]'))) { var k = b.getAttribute('data-have'); C.st.have[k] = !C.st.have[k]; save(); if (!C.st.have[k]) { var sl0 = b.closest('.slide'); if (sl0) sl0.classList.remove('all-set'); } b.setAttribute('aria-checked', !!C.st.have[k]); b.querySelector('.chk-name').style.color = C.st.have[k] ? 'var(--cook-muted)' : ''; b.querySelector('.chk-box').style.background = C.st.have[k] ? 'var(--act)' : 'transparent'; b.querySelector('.chk-box').style.borderColor = C.st.have[k] ? 'var(--act)' : 'var(--cook-line)'; Z.haptic(5);
         if (C.st.have[k] && (C.r.ingredients || []).every(function (x) { return C.st.have[x.id]; })) allSet('Всё на столе', 'Продукты собраны, едем дальше', b.closest('.slide') || C.el); return; }

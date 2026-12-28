@@ -14,7 +14,8 @@
     return '<figure class="shot shot-ph' + (big ? ' shot-big' : '') + '" style="--s1:' + c[0] + ';--s2:' + c[1] + '"><span class="shot-n">' + Z.icon('camera', 'ico-s') + (n ? 'Кадр ' + n : 'Финальный кадр') + '</span><figcaption>' + E(s.cap) + '</figcaption></figure>';
   }
   function shots(list) {
-    if (!list || !list.length) return '';
+    list = (list || []).filter(function (s) { return s.src || s.art; }); /* кадр ещё не нарисован — не показываем, он ждёт в промпте */
+    if (!list.length) return '';
     return '<div class="shots">' + list.map(function (s, i) { return shot(s, i + 1); }).join('') + '</div>';
   }
   function dishK(r, i) { var d = (r.dishes || [])[i]; return d && d.kcal ? '<span class="duo-k">' + d.kcal + ' ккал · Б ' + d.p + ' · Ж ' + d.f + ' · У ' + d.c + '</span>' : ''; }
