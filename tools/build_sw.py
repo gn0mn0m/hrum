@@ -17,7 +17,7 @@ import re
 # версия в ссылках index.html на свои css/js (?v=...), чтобы старый воркер не подсовывал старые файлы новой странице.
 # Для хэша ссылки берутся без ?v, иначе версия зависела бы сама от себя
 IDX = os.path.join(root, 'index.html')
-idx_src = re.sub(r'\?v=[0-9a-f]+', '', open(IDX, encoding='utf8').read())
+idx_src = re.sub(r'\?v=[^"]*', '', open(IDX, encoding='utf8').read())
 h = hashlib.sha1()
 for f in files:
     h.update(idx_src.encode('utf8') if f == 'index.html' else open(os.path.join(root, f), 'rb').read())
