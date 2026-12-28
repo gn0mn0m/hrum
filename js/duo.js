@@ -8,10 +8,10 @@
   /* кадр: фото, если уже снято (src), иначе карточка с подписью — что именно должно быть в кадре */
   var TONE = { 1: ['#E9B44C', '#7A3E12'], 2: ['#5E9C3A', '#1F3A1A'] };
   function shot(s, n, big) {
-    var c = TONE[s.dish] || ['#C98A3A', '#4A2A12'];
-    if (!s.src && s.art && Z.duoArt && Z.duoArt[s.art]) return '<figure class="shot shot-art' + (big ? ' shot-big' : '') + '">' + Z.duoArt[s.art]() + '<figcaption>' + E(s.cap) + '</figcaption></figure>';
-    if (s.src) return '<figure class="shot' + (big ? ' shot-big' : '') + '"><img src="' + E(s.src) + '" alt="' + E(s.cap) + '" loading="lazy" decoding="async"><figcaption>' + E(s.cap) + '</figcaption></figure>';
-    return '<figure class="shot shot-ph' + (big ? ' shot-big' : '') + '" style="--s1:' + c[0] + ';--s2:' + c[1] + '"><span class="shot-n">' + Z.icon('camera', 'ico-s') + (n ? 'Кадр ' + n : 'Финальный кадр') + '</span><figcaption>' + E(s.cap) + '</figcaption></figure>';
+    var say = s.say || s.cap, c = TONE[s.dish] || ['#C98A3A', '#4A2A12'];
+    if (!s.src && s.art && Z.duoArt && Z.duoArt[s.art]) return '<figure class="shot shot-art' + (big ? ' shot-big' : '') + '">' + Z.duoArt[s.art]() + '<figcaption>' + E(say) + '</figcaption></figure>';
+    if (s.src) return '<figure class="shot' + (big ? ' shot-big' : '') + '"><img src="' + E(s.src) + '" alt="' + E(say) + '" loading="lazy" decoding="async"><figcaption>' + E(say) + '</figcaption></figure>';
+    return '<figure class="shot shot-ph' + (big ? ' shot-big' : '') + '" style="--s1:' + c[0] + ';--s2:' + c[1] + '"><span class="shot-n">' + Z.icon('camera', 'ico-s') + (n ? 'Кадр ' + n : 'Финальный кадр') + '</span><figcaption>' + E(say) + '</figcaption></figure>';
   }
   function shots(list) {
     list = (list || []).filter(function (s) { return s.src || s.art; }); /* кадр ещё не нарисован — не показываем, он ждёт в промпте */
