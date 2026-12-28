@@ -35,10 +35,11 @@
     var n3 = R.who.length > 2 ? ' duo-tl-3' : '';
     var parts = R.parts || [{ start: 0, bars: R.who[0].bars.map(function (b, j) { return [b[0], b[1]].concat(R.who.map(function (w) { return (w.bars[j] || [])[2] || ''; })); }) }];
     h += parts.map(function (P) {
+      var who = P.solo ? R.who.slice(0, 1) : R.who; /* solo — в этот день работает только первый */
       return (P.title ? '<p class="duo-part">' + E(P.title) + '</p>' : '') +
-        '<div class="duo-tl' + n3 + '" role="table" aria-label="' + E(P.title || 'Таймлайн') + '"><div class="duo-tl-h" role="row"><span role="columnheader">Время</span>' + R.who.map(function (w, i) { return '<span role="columnheader" class="duo-r' + i + '">' + E(w.name) + '</span>'; }).join('') + '</div>' +
+        '<div class="duo-tl' + (P.solo ? ' duo-tl-1' : n3) + '" role="table" aria-label="' + E(P.title || 'Таймлайн') + '"><div class="duo-tl-h" role="row"><span role="columnheader">Время</span>' + who.map(function (w, i) { return '<span role="columnheader" class="duo-r' + i + '">' + E(w.name) + '</span>'; }).join('') + '</div>' +
         P.bars.map(function (b) {
-          return '<div class="duo-tl-r" role="row"><span role="cell" class="duo-t">' + hm(P.start + b[0]) + '<small>–' + hm(P.start + b[1]) + '</small></span>' + R.who.map(function (w, i) { return '<span role="cell" class="duo-c duo-r' + i + '">' + E(b[i + 2] || '') + '</span>'; }).join('') + '</div>';
+          return '<div class="duo-tl-r" role="row"><span role="cell" class="duo-t">' + hm(P.start + b[0]) + '<small>–' + hm(P.start + b[1]) + '</small></span>' + who.map(function (w, i) { return '<span role="cell" class="duo-c duo-r' + i + '">' + E(b[i + 2] || '') + '</span>'; }).join('') + '</div>';
         }).join('') + '</div>';
     }).join('');
     if (R.note) h += '<p class="duo-note">' + E(R.note) + '</p>';

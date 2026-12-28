@@ -104,7 +104,7 @@
     } else if (s.type === 'step') {
       var sp = partOf(s); if (sp) h += '<p class="part-tag part-' + E(sp.id) + '">' + E(sp.name) + '</p>';
       h += '<p class="small" style="color:var(--cook-muted)">' + E([s.time, s.dur].filter(Boolean).join(', ')) + '</p><h2 class="d2" style="margin-top:4px">' + E(s.title) + '</h2>';
-      if (s.sync) h += '<div class="sync"><b>' + (r.crew ? 'Важно всем' : 'Порядок для двоих') + '</b><p>' + q(s.sync) + '</p></div>';
+      if (s.sync) h += '<div class="sync"><b>' + (r.crew ? (s.lanes ? 'Важно всем' : 'Важно') : 'Порядок для двоих') + '</b><p>' + q(s.sync) + '</p></div>';
       if (s.lanes) {
         h += '<div class="seg" role="tablist" aria-label="Чей план">' + [['both', r.crew ? 'Все' : 'Оба']].concat(crew(r).map(function (w) { return [w.id, w.name]; })).map(function (x) { return '<button type="button" role="tab" data-who="' + x[0] + '" aria-selected="' + (C.who === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
         if (s.both && s.both.length) h += acts(s.both, 'b');

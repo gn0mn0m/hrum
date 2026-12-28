@@ -776,6 +776,7 @@ body { background: var(--bg); }
 .duo-tl-3 .duo-tl-r > .duo-t { padding: 9px 4px 9px 7px; white-space: nowrap; }
 .slide .duo-order { margin-top: 12px; }
 .timer .t.t-long { font-size: 19px; }
+.duo-tl-1 .duo-tl-h, .duo-tl-1 .duo-tl-r { grid-template-columns: 62px 1fr; }
 .duo-part { font-weight: 700; margin: 18px 0 -4px; }
 @media (min-width: 760px) { .duo-roles-3 { grid-template-columns: repeat(3, 1fr); } }
 .duo-order { margin: 0 0 6px; padding-left: 20px; font-size: 14px; line-height: 1.45; }
