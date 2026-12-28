@@ -809,6 +809,14 @@ body { background: var(--bg); }
 .cook .duo-plate h3 { color: var(--cook-ink); }
 .cook .duo-r2 b, .cook .duo-tl-h .duo-r2 { color: #F2B8A0; }
 .cook .duo-c.duo-r2 { box-shadow: inset 3px 0 0 #F2B8A0; }
+.look { margin-top: 16px; padding: 12px 14px; border-radius: var(--r-s); background: var(--cook-soft); border: 1px solid var(--cook-line); }
+.look b { font-weight: 700; }
+.look ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.look li { font-size: 15px; line-height: 1.45; margin-top: 6px; }
+.schemes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-top: 16px; }
+.scheme { margin: 0; max-width: 520px; }
+.scheme svg { display: block; width: 100%; height: auto; border-radius: 16px; }
+.scheme figcaption { font-size: 14px; line-height: 1.4; margin-top: 6px; opacity: .8; }
 .shot-art svg, .ph-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ph-art::before { display: none; }
 

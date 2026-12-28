@@ -18,6 +18,12 @@
     if (!list.length) return '';
     return '<div class="shots">' + list.map(function (s, i) { return shot(s, i + 1); }).join('') + '</div>';
   }
+  /* схемы «как резать / куда ставить»: рисунки из Z.duoArt, в промпт картинок не попадают */
+  function schemes(list) {
+    list = (list || []).filter(function (s) { return Z.duoArt && Z.duoArt[s.art]; });
+    if (!list.length) return '';
+    return '<div class="schemes">' + list.map(function (s) { return '<figure class="scheme">' + Z.duoArt[s.art]() + '<figcaption>' + E(s.cap) + '</figcaption></figure>'; }).join('') + '</div>';
+  }
   function dishK(r, i) { var d = (r.dishes || [])[i]; return d && d.kcal ? '<span class="duo-k">' + d.kcal + ' ккал · Б ' + d.p + ' · Ж ' + d.f + ' · У ' + d.c + '</span>' : ''; }
   function menu(r) {
     var m = r.menu; if (!m) return '';
@@ -49,7 +55,7 @@
   function plates(r, g) {
     var s = serveOf(r); if (!s.plates) return '';
     var h = (s.points || []).length ? '<ol class="duo-order">' + s.points.map(function (p) { return '<li>' + q(r, p, g) + '</li>'; }).join('') + '</ol>' : '';
-    return h + s.plates.map(function (p) {
+    return h + schemes(s.schemes) + s.plates.map(function (p) {
       return '<div class="duo-plate"><p class="duo-kick">' + E(p.who || '') + '</p><h3>' + E(p.name) + '</h3>' + (p.src || p.art ? shot({ dish: p.dish, cap: p.shot, src: p.src, art: p.art }, 0, true) : '') +
         '<ol class="duo-pts">' + p.steps.map(function (t) { return '<li>' + q(r, t, g) + '</li>'; }).join('') + '</ol></div>';
     }).join('');
@@ -61,5 +67,5 @@
       (r.roles ? '<section class="sec duo"><h2 class="h-sec">Кто что делает</h2>' + roles(r) + '</section>' : '') +
       (serveOf(r).plates ? '<section class="sec duo"><h2 class="h-sec">Подача</h2>' + plates(r, g) + '</section>' : '');
   }
-  Z.duo = { menu: menu, roles: roles, plates: plates, shots: shots, page: page };
+  Z.duo = { menu: menu, roles: roles, plates: plates, shots: shots, schemes: schemes, page: page };
 })();
