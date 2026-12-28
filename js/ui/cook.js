@@ -45,6 +45,8 @@
     });
     return out;
   }
+  /* кто готовит: по умолчанию шеф и су-шеф, у рецепта с r.crew — столько колонок, сколько поваров */
+  function crew(r) { return r.crew || [{ id: 'chef', name: 'Шеф' }, { id: 'sous', name: 'Су‑шеф' }]; }
   function duo(r) { return D.steps(r).some(function (s) { return s.lanes; }); }
 
   function q(t) { return D.rich(C.r, t, C.g); }
@@ -62,7 +64,7 @@
   function timerHTML(t) {
     var id = C.r.id + ':' + t.id, x = TM[id], total = t.min * 60, left = x ? leftOf(x) : total;
     return '<div class="timer" data-timer="' + E(id) + '" data-min="' + t.min + '" data-label="' + E(t.label || 'Таймер') + '">' +
-      '<div class="ring' + (left <= 10 && x ? ' end' : '') + '"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="8"/><circle class="fg" cx="60" cy="60" r="52" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="' + (326.7 * (1 - left / total)) + '"/></svg><span class="t" role="timer" aria-live="off">' + mmss(left) + '</span></div>' +
+      '<div class="ring' + (left <= 10 && x ? ' end' : '') + '"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="8"/><circle class="fg" cx="60" cy="60" r="52" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="' + (326.7 * (1 - left / total)) + '"/></svg><span class="t' + (total >= 3600 ? ' t-long' : '') + '" role="timer" aria-live="off">' + mmss(left) + '</span></div>' +
       '<div class="timer-b"><b>' + E(t.label || 'Таймер') + ', ' + t.min + ' мин</b>' +
       '<button type="button" class="btn btn-act" data-t="toggle">' + (x && x.run ? 'Пауза' : x && left === 0 ? 'Заново' : x && left < total ? 'Продолжить' : 'Старт') + '</button>' +
       '<div class="row"><button type="button" class="btn btn-soft btn-s" data-t="reset">Сброс</button><button type="button" class="btn btn-soft btn-s" data-t="stop">Стоп</button></div></div></div>';
@@ -72,7 +74,7 @@
     if (s.type === 'menu') {
       h += '<h2 class="d2">Меню вечера</h2>' + Z.duo.menu(r);
     } else if (s.type === 'roles') {
-      h += '<h2 class="d2">Кто что делает</h2><p class="small" style="color:var(--cook-muted);margin-top:6px">Решите, кто шеф, а кто су-шеф. Дальше каждый смотрит свою колонку.</p>' + Z.duo.roles(r);
+      h += '<h2 class="d2">Кто что делает</h2><p class="small" style="color:var(--cook-muted);margin-top:6px">' + (r.crew ? '' : 'Решите, кто шеф, а кто су-шеф. ') + 'Дальше каждый смотрит свою колонку.</p>' + Z.duo.roles(r);
     } else if (s.type === 'shop') {
       h += '<h2 class="d2">Продукты</h2><p class="small" style="color:var(--cook-muted);margin-top:6px">Отметь, что уже на столе. ' + C.g + ' ' + Z.plural(C.g, 'порция', 'порции', 'порций') + '.</p>' + Z.shareBtns('cook');
       (r.groups || ['Продукты']).forEach(function (gn, gi) {
@@ -92,16 +94,16 @@
       });
     } else if (s.type === 'step') {
       h += '<p class="small" style="color:var(--cook-muted)">' + E([s.time, s.dur].filter(Boolean).join(', ')) + '</p><h2 class="d2" style="margin-top:4px">' + E(s.title) + '</h2>';
-      if (s.sync) h += '<div class="sync"><b>Порядок для двоих</b><p>' + q(s.sync) + '</p></div>';
+      if (s.sync) h += '<div class="sync"><b>' + (r.crew ? 'Важно всем' : 'Порядок для двоих') + '</b><p>' + q(s.sync) + '</p></div>';
       if (s.lanes) {
-        h += '<div class="seg" role="tablist" aria-label="Чей план">' + [['both', 'Оба'], ['chef', 'Шеф'], ['sous', 'Су‑шеф']].map(function (x) { return '<button type="button" role="tab" data-who="' + x[0] + '" aria-selected="' + (C.who === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+        h += '<div class="seg" role="tablist" aria-label="Чей план">' + [['both', r.crew ? 'Все' : 'Оба']].concat(crew(r).map(function (w) { return [w.id, w.name]; })).map(function (x) { return '<button type="button" role="tab" data-who="' + x[0] + '" aria-selected="' + (C.who === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
         if (s.both && s.both.length) h += acts(s.both, 'b');
         /* широкий экран: обе колонки рядом всегда; телефон: вкладки «Оба / Шеф / Су‑шеф» */
-        h += '<div class="lanes w-' + C.who + '"><section class="lane l-chef"><h3>Шеф</h3>' + acts(s.lanes.chef, 'c') + '</section><section class="lane sous l-sous"><h3>Су‑шеф</h3>' + acts(s.lanes.sous, 's') + '</section></div>';
-        if (C.who !== 'both') h += '<p class="small mate" style="color:var(--cook-muted);margin-top:10px">У напарника сейчас: ' + E(((C.who === 'chef' ? s.lanes.sous : s.lanes.chef) || []).map(function (a) { return Z.plain(a.t).split(/[.:]/)[0]; }).join('; ')) + '.</p>';
+        h += '<div class="lanes w-' + C.who + ' lanes-' + crew(r).length + '">' + crew(r).map(function (w, wi) { return '<section class="lane l-' + w.id + (wi ? ' sous' : '') + (C.who !== 'both' && C.who !== w.id ? ' lane-off' : '') + '"><h3>' + E(w.name) + (w.role ? ' <small>' + E(w.role) + '</small>' : '') + '</h3>' + acts(s.lanes[w.id], { chef: 'c', sous: 's' }[w.id] || w.id) + '</section>'; }).join('') + '</div>';
+        if (C.who !== 'both') h += '<p class="small mate" style="color:var(--cook-muted);margin-top:10px">' + crew(r).filter(function (w) { return w.id !== C.who; }).map(function (w) { return (r.crew ? E(w.name) + ' сейчас: ' : 'У напарника сейчас: ') + E((s.lanes[w.id] || []).map(function (a) { return Z.plain(a.t).split(/[.:]/)[0]; }).join('; ')) + '.'; }).join('<br>') + '</p>';
       } else h += acts(s.both || s.items || [], 'b');
       if (s.shots && Z.duo) h += Z.duo.shots(s.shots);
-      if (Z.guides) { var gl = Z.guides.find([].concat(s.both || [], (s.lanes && s.lanes.chef) || [], (s.lanes && s.lanes.sous) || []).map(function (a) { return a.t; }).join(' ') + ' ' + s.title); if (gl.length) h += '<div class="guide-links">' + gl.slice(0, 3).map(function (g) { return '<button type="button" class="guide-link" data-guide="' + g.id + '">' + E(g.t) + '</button>'; }).join('') + '</div>'; }
+      if (Z.guides) { var gl = Z.guides.find([].concat(s.both || [], s.lanes ? crew(r).reduce(function (a, w) { return a.concat(s.lanes[w.id] || []); }, []) : []).map(function (a) { return a.t; }).join(' ') + ' ' + s.title); if (gl.length) h += '<div class="guide-links">' + gl.slice(0, 3).map(function (g) { return '<button type="button" class="guide-link" data-guide="' + g.id + '">' + E(g.t) + '</button>'; }).join('') + '</div>'; }
       h += timersOf(s).map(timerHTML).join('');
       if (s.joke) h += '<p class="joke">' + E(s.joke) + '</p>';
     } else if (s.type === 'serve') {
@@ -236,6 +238,7 @@
     var g = day ? D.guestsFor(day, id) : Z.portions(r);
     C = { r: r, day: day || Z.today(), g: g, sl: slidesOf(r), st: st, idx: Math.min(st.idx || 0, 999), who: Z.ls.get('kuking:who5', 'both') };
     C.idx = Math.min(C.idx, C.sl.length - 1);
+    if (!crew(r).some(function (w) { return w.id === C.who; })) C.who = 'both';
     C.el = shell(); document.body.appendChild(C.el); document.body.style.overflow = 'hidden';
     history.pushState({ cook: 1 }, '', location.hash);
     show(C.idx, 0); bind();

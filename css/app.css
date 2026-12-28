@@ -765,6 +765,18 @@ body { background: var(--bg); }
 .duo-t small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
 .duo-c.duo-r0 { box-shadow: inset 3px 0 0 var(--act); }
 .duo-c.duo-r1 { box-shadow: inset 3px 0 0 var(--ok); }
+/* трое у плиты: третья колонка в таймлайне */
+.duo-r2 b, .duo-tl-h .duo-r2 { color: var(--brand); }
+.duo-c.duo-r2 { box-shadow: inset 3px 0 0 var(--brand); }
+.duo-roles-3 { grid-template-columns: 1fr; }
+.duo-tl-3 .duo-tl-h, .duo-tl-3 .duo-tl-r { grid-template-columns: 54px repeat(3, minmax(0, 1fr)); }
+.duo-tl-3 .duo-tl-h span { padding: 8px 6px; letter-spacing: 0; }
+.duo-tl-3 .duo-tl-r > span { padding: 9px 5px 9px 8px; font-size: 13px; overflow-wrap: break-word; }
+.duo-tl-3 .duo-tl-r > .duo-t { padding: 9px 4px 9px 7px; white-space: nowrap; }
+.slide .duo-order { margin-top: 12px; }
+.timer .t.t-long { font-size: 19px; }
+.duo-part { font-weight: 700; margin: 18px 0 -4px; }
+@media (min-width: 760px) { .duo-roles-3 { grid-template-columns: repeat(3, 1fr); } }
 .duo-order { margin: 0 0 6px; padding-left: 20px; font-size: 14px; line-height: 1.45; }
 .duo-plate { margin-top: 16px; }
 .duo-plate h3 { font: 800 24px/1.05 var(--f-display); margin: 4px 0 10px; }
@@ -793,6 +805,8 @@ body { background: var(--bg); }
 .cook .duo-r1 b, .cook .duo-tl-h .duo-r1 { color: #B9D6A8; }
 .cook .duo-c.duo-r1 { box-shadow: inset 3px 0 0 #B9D6A8; }
 .cook .duo-plate h3 { color: var(--cook-ink); }
+.cook .duo-r2 b, .cook .duo-tl-h .duo-r2 { color: #F2B8A0; }
+.cook .duo-c.duo-r2 { box-shadow: inset 3px 0 0 #F2B8A0; }
 .shot-art svg, .ph-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ph-art::before { display: none; }
 
@@ -807,13 +821,16 @@ body { background: var(--bg); }
 .slide { will-change: auto; }
 .lanes { display: grid; gap: 12px; margin-top: 12px; }
 .lanes .lane { margin-top: 0; }
-.lanes.w-chef .l-sous, .lanes.w-sous .l-chef { display: none; }
+.lanes .lane-off { display: none; }
+.lane h3 small { font-weight: 400; font-size: 13px; opacity: .75; }
+.lane.l-sous2 h3 { color: #F2B8A0; }
 .tool { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; align-items: start; text-align: left; }
 .tool .tool-ico { width: 24px; height: 24px; grid-row: span 2; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
 @media (min-width: 760px) {
   .cook-in { max-width: 1040px; }
-  .lanes, .lanes.w-chef, .lanes.w-sous { grid-template-columns: 1fr 1fr; }
-  .lanes.w-chef .l-sous, .lanes.w-sous .l-chef { display: block; }
+  .lanes { grid-template-columns: 1fr 1fr; }
+  .lanes.lanes-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lanes .lane-off { display: block; }
   .cook .seg, .cook .mate { display: none; }
   .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

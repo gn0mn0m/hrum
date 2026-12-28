@@ -260,7 +260,7 @@ Z.artList = function (r) {
   var ing = (r.ingredients || []).filter(function (i) { return (r.groups || [])[i.g || 0] !== 'Расходники'; }).slice(0, 8).map(function (i) { return i.name.replace(/\s*\(.*?\)/g, ''); });
   L.push({ k: 'cover', d: r.prompt || ('Готовое блюдо «' + r.title + '»' + (r.tagline ? ': ' + r.tagline.replace(/\s·\s/g, '; ') : '') + '.' + (ing.length ? ' На тарелке: ' + ing.join(', ').toLowerCase() + '.' : '')) });
   (r.slides || []).forEach(function (s) {
-    if (s.type === 'step') { if (s.shots && s.shots.length) s.shots.forEach(function (x) { L.push({ k: 'шаг «' + s.title + '»', d: x.cap.replace(/[.!]?$/, '.') }); }); else if (!hasShots) L.push({ k: 'шаг «' + s.title + '»', d: 'процесс на этом шаге: ' + s.title.toLowerCase() + '.' }); }
+    if (s.type === 'step') { if (s.shots && s.shots.length) s.shots.forEach(function (x) { L.push({ k: 'шаг «' + s.title + '»', d: x.cap.replace(/[.!]?$/, '.') }); }); else if (!hasShots && r.artSteps !== false) L.push({ k: 'шаг «' + s.title + '»', d: 'процесс на этом шаге: ' + s.title.toLowerCase() + '.' }); }
     if (s.type === 'serve') (s.plates || []).forEach(function (p) { L.push({ k: 'подача: ' + p.name, d: (p.shot || p.name).replace(/[.!]?$/, '.') }); });
   });
   if (!(r.slides || []).some(function (s) { return s.type === 'serve'; })) L.push({ k: 'подача', d: 'то же блюдо красиво подано на тарелке, готово к столу.' });

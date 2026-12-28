@@ -22,20 +22,24 @@
     var m = r.menu; if (!m) return '';
     return '<div class="duo-menu"><p class="duo-kick">' + E(m.kicker || 'Меню вечера') + '</p><p class="duo-lede">' + E(m.lede || '') + '</p>' +
       (m.courses || []).map(function (c) {
-        return '<div class="duo-course"><span class="duo-n">' + E(c.n) + '</span><div><b>' + E(c.name) + '</b><p>' + E(c.desc) + '</p>' + dishK(r, c.dish) + '</div></div>';
+        return '<div class="duo-course"><span class="duo-n">' + E(c.n) + '</span><div><b>' + E(c.name) + '</b><p>' + E(c.desc) + '</p>' + (c.abv ? '<span class="duo-k">' + E(c.abv) + '</span>' : dishK(r, c.dish)) + '</div></div>';
       }).join('') +
-      (r.dishes && r.dishes[0] ? '<p class="duo-tot">Весь ужин на одного: <b>' + r.dishes[0].kcal + ' ккал</b> · Б ' + r.dishes[0].p + ' · Ж ' + r.dishes[0].f + ' · У ' + r.dishes[0].c + ' г</p>' : '') +
+      (r.dishes && r.dishes[0] ? '<p class="duo-tot">' + E(m.total || 'Весь ужин на одного') + ': <b>' + r.dishes[0].kcal + ' ккал</b> · Б ' + r.dishes[0].p + ' · Ж ' + r.dishes[0].f + ' · У ' + r.dishes[0].c + ' г</p>' : '') +
       (m.norm ? '<p class="duo-note">' + E(m.norm) + '</p>' : '') + (m.pair ? '<p class="duo-note">' + Z.icon('glass', 'ico-s') + E(m.pair) + '</p>' : '') + '</div>';
   }
   function roles(r) {
     var R = r.roles; if (!R) return '';
-    var h = '<div class="duo-roles">' + R.who.map(function (w, i) { return '<div class="duo-role duo-r' + i + '"><b>' + E(w.name) + '</b><p>' + E(w.job) + '</p></div>'; }).join('') + '</div>';
-    /* таймлайн: строки по отрезкам, у обоих поваров они совпадают */
-    var cuts = R.who[0].bars;
-    h += '<div class="duo-tl" role="table" aria-label="Таймлайн"><div class="duo-tl-h" role="row"><span role="columnheader">Время</span>' + R.who.map(function (w, i) { return '<span role="columnheader" class="duo-r' + i + '">' + E(w.name) + '</span>'; }).join('') + '</div>' +
-      cuts.map(function (b, j) {
-        return '<div class="duo-tl-r" role="row"><span role="cell" class="duo-t">' + hm(b[0]) + '<small>–' + hm(b[1]) + '</small></span>' + R.who.map(function (w, i) { var x = w.bars[j] || []; return '<span role="cell" class="duo-c duo-r' + i + '">' + E(x[2] || '') + '</span>'; }).join('') + '</div>';
-      }).join('') + '</div>';
+    var h = '<div class="duo-roles' + (R.who.length > 2 ? ' duo-roles-3' : '') + '">' + R.who.map(function (w, i) { return '<div class="duo-role duo-r' + i + '"><b>' + E(w.name) + '</b><p>' + E(w.job) + '</p></div>'; }).join('') + '</div>';
+    /* таймлайн: строки по отрезкам, у всех поваров они совпадают. R.parts — несколько дней: start — минуты от полуночи, строка bars: [с, до, текст каждому повару…] */
+    var n3 = R.who.length > 2 ? ' duo-tl-3' : '';
+    var parts = R.parts || [{ start: 0, bars: R.who[0].bars.map(function (b, j) { return [b[0], b[1]].concat(R.who.map(function (w) { return (w.bars[j] || [])[2] || ''; })); }) }];
+    h += parts.map(function (P) {
+      return (P.title ? '<p class="duo-part">' + E(P.title) + '</p>' : '') +
+        '<div class="duo-tl' + n3 + '" role="table" aria-label="' + E(P.title || 'Таймлайн') + '"><div class="duo-tl-h" role="row"><span role="columnheader">Время</span>' + R.who.map(function (w, i) { return '<span role="columnheader" class="duo-r' + i + '">' + E(w.name) + '</span>'; }).join('') + '</div>' +
+        P.bars.map(function (b) {
+          return '<div class="duo-tl-r" role="row"><span role="cell" class="duo-t">' + hm(P.start + b[0]) + '<small>–' + hm(P.start + b[1]) + '</small></span>' + R.who.map(function (w, i) { return '<span role="cell" class="duo-c duo-r' + i + '">' + E(b[i + 2] || '') + '</span>'; }).join('') + '</div>';
+        }).join('') + '</div>';
+    }).join('');
     if (R.note) h += '<p class="duo-note">' + E(R.note) + '</p>';
     return h;
   }
@@ -44,7 +48,7 @@
     var s = serveOf(r); if (!s.plates) return '';
     var h = (s.points || []).length ? '<ol class="duo-order">' + s.points.map(function (p) { return '<li>' + q(r, p, g) + '</li>'; }).join('') + '</ol>' : '';
     return h + s.plates.map(function (p) {
-      return '<div class="duo-plate"><p class="duo-kick">' + E(p.who || '') + '</p><h3>' + E(p.name) + '</h3>' + shot({ dish: p.dish, cap: p.shot, src: p.src, art: p.art }, 0, true) +
+      return '<div class="duo-plate"><p class="duo-kick">' + E(p.who || '') + '</p><h3>' + E(p.name) + '</h3>' + (p.src || p.art ? shot({ dish: p.dish, cap: p.shot, src: p.src, art: p.art }, 0, true) : '') +
         '<ol class="duo-pts">' + p.steps.map(function (t) { return '<li>' + q(r, t, g) + '</li>'; }).join('') + '</ol></div>';
     }).join('');
   }
